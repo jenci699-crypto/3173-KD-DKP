@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kingdom #3173 — Calendar</title>
+<style>
+:root{--gold:#d9b15f;--gold2:#f5d88c;--txt:#eef2f9;--mut:#93a3bf;--card:rgba(13,24,46,.84)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:system-ui,-apple-system,sans-serif;color:var(--txt);background:radial-gradient(circle at 20% 0%,rgba(217,177,95,.18),transparent 42%),linear-gradient(160deg,#050a14,#0b162c 55%,#070d19);padding:18px 14px 36px;display:flex;justify-content:center}
+.w{width:100%;max-width:740px}
+nav,.flt{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
+nav a,.flt button{padding:7px 12px;border-radius:99px;border:1px solid rgba(217,177,95,.42);background:var(--card);color:var(--gold2);text-decoration:none;font-size:12px;font-weight:700;cursor:pointer}
+nav a.act,.flt button.act{background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d}
+header,.card{background:var(--card);border:1px solid rgba(217,177,95,.42);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+header{text-align:center}
+.crest{display:inline-block;padding:4px 12px;border-radius:99px;border:1px solid var(--gold);color:var(--gold2);font-size:11px;letter-spacing:.12em;font-weight:700;margin-bottom:7px;background:rgba(217,177,95,.12)}
+h1{font-family:Georgia,serif;font-size:clamp(24px,5vw,32px);color:var(--gold2)}
+.sub{color:var(--mut);font-size:13px;margin-top:4px}
+.day{padding:11px 12px;border-radius:11px;background:rgba(5,10,20,.62);border:1px solid rgba(255,255,255,.08);margin-bottom:8px}
+.day strong{display:block;color:var(--gold2);font-size:13px;margin-bottom:5px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.t{font-size:11px;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.08)}
+.fight{background:rgba(225,29,72,.35);border:1px solid #f43f5e}
+.pass{background:rgba(139,92,246,.3);border:1px solid #a78bfa}
+.site{background:rgba(217,119,6,.28);border:1px solid #fbbf24}
+.mge{background:rgba(234,179,8,.2);border:1px solid #facc15}
+.aoo{background:rgba(16,185,129,.22);border:1px solid #34d399}
+.ruin{background:rgba(14,165,233,.2);border:1px solid #38bdf8}
+footer{text-align:center;font-size:12px;color:var(--mut)}
+</style>
+</head>
+<body>
+<main class="w">
+<nav>
+<a href="index.html">Home</a>
+<a href="dkp.html">DKP</a>
+<a href="mge.html">MGE</a>
+<a href="aoo.html">AoO</a>
+<a class="act" href="calendar.html">Calendar</a>
+</nav>
+<header>
+<div class="crest">[T:MD] The Mighty Ducks</div>
+<h1>TIDES OF WAR CALENDAR</h1>
+<p class="sub">Kingdom #3173 • 2026/12/21 – 2027/02/14 (UTC)</p>
+</header>
+<div class="flt" id="flt">
+<button class="act" data-f="all">All</button>
+<button data-f="fight">Main Fights</button>
+<button data-f="pass">Pass / Sites</button>
+<button data-f="mge">MGE</button>
+<button data-f="aoo">AoO</button>
+<button data-f="ruin">Ruins / Altars</button>
+</div>
+<section class="card" id="list"></section>
+<footer>Built for Kingdom #3173 • [T:MD] The Mighty Ducks</footer>
+</main>
+<script>
+const E=[
+["Dec 21 (Mon)",[["Arc MGE Training","mge"],["Matchmaking",""]]],
+["Dec 22 (Tue)",[["Arc MGE Barbs","mge"],["Matchmaking",""]]],
+["Dec 23 (Wed)",[["Arc MGE Gathering","mge"],["Matchmaking Reveal UTC 0",""],["Diplomacy",""]]],
+["Dec 24 (Thu)",[["Arc MGE Power","mge"],["Diplomacy",""]]],
+["Dec 25 (Fri)",[["LK Opens • Power Scan","pass"],["Pre-KvK Marauders",""],["Tide of Peace PvE - UTC 0",""]]],
+["Dec 26 (Sat)",[["Arc MGE Mix","mge"],["Pre-KvK Marauders",""],["Karuak (Easy) UTC 0",""],["Camps Capture UTC 12","site"]]],
+["Dec 27 (Sun)",[["Pre-KvK Encampments",""]]],
+["Dec 28 (Mon)",[["Pre-KvK Encampments",""],["RCF - Coalition 4+1 UTC 12","site"]]],
+["Dec 29 (Tue)",[["Pre-KvK Training",""],["Tide of Spring Farming - UTC 0",""]]],
+["Dec 30 (Wed)",[["AoO Registration","aoo"],["Pre-KvK Training",""],["Ancient Ruins UTC 12","ruin"]]],
+["Dec 31 (Thu)",[["AoO Registration","aoo"]]],
+["Jan 1 (Fri)",[["AoO Registration","aoo"],["Ancient Ruins UTC 4","ruin"]]],
+["Jan 2 (Sat)",[["AoO Match","aoo"],["Tide of Unity PvP - UTC 0",""],["Ancient Ruins UTC 20","ruin"]]],
+["Jan 3 (Sun)",[["AoO Match","aoo"],["1st MW available UTC 0",""],["Pass 4 (Z5) UTC 13","fight"]]],
+["Jan 4 (Mon)",[["Lead MGE Training","mge"],["Ancient Ruins UTC 12","ruin"]]],
+["Jan 5 (Tue)",[["Lead MGE Barbs","mge"],["Hierons Capture UTC 12","site"]]],
+["Jan 6 (Wed)",[["Lead MGE Gathering","mge"],["Tide of Steel PvP - UTC 0",""],["Ancient Ruins UTC 4","ruin"]]],
+["Jan 7 (Thu)",[["Lead MGE Power","mge"],["Sanctuary Capture UTC 12","site"],["Ancient Ruins UTC 20","ruin"]]],
+["Jan 8 (Fri)",[["Lead MGE KE","mge"]]],
+["Jan 9 (Sat)",[["Lead MGE Mix","mge"],["Karuak (Normal) UTC 0",""],["Forts lvl 12 UTC 0",""],["Ancient Ruins UTC 12","ruin"]]],
+["Jan 10 (Sun)",[["Tide of Spring Farming - UTC 0",""]]],
+["Jan 11 (Mon)",[["2nd MW available UTC 0",""],["Ancient Ruins UTC 4","ruin"],["Pass 5 (Free Z6) UTC 13","pass"]]],
+["Jan 12 (Tue)",[["Ancient Ruins UTC 20","ruin"]]],
+["Jan 13 (Wed)",[["AoO Registration","aoo"],["3rd MW available UTC 0",""],["Pass 6 (Altars) UTC 13","pass"]]],
+["Jan 14 (Thu)",[["AoO Registration","aoo"],["Tide of Steel PvP - UTC 0",""],["Ancient Ruins UTC 12","ruin"]]],
+["Jan 15 (Fri)",[["AoO Registration","aoo"],["Altar of Darkness UTC 12","fight"]]],
+["Jan 16 (Sat)",[["AoO Match","aoo"],["Ancient Ruins UTC 4","ruin"],["Circles Capture UTC 12","site"]]],
+["Jan 17 (Sun)",[["AoO Match","aoo"],["Ancient Ruins UTC 20","ruin"]]],
+["Jan 18 (Mon)",[["Cav MGE Training","mge"],["Tide of Peace PvE - UTC 0",""],["Forts lvl 13 UTC 0",""]]],
+["Jan 19 (Tue)",[["Cav MGE Barbs","mge"],["Altar of Darkness UTC 2","fight"],["Ancient Ruins UTC 12","ruin"]]],
+["Jan 20 (Wed)",[["Cav MGE Gathering","mge"]]],
+["Jan 21 (Thu)",[["Cav MGE Power","mge"],["Forts lvl 14 UTC 0",""],["Ancient Ruins UTC 4","ruin"]]],
+["Jan 22 (Fri)",[["Cav MGE KE","mge"],["Tide of Change PvP - UTC 0",""],["Altar of Darkness UTC 16","fight"],["Ancient Ruins UTC 20","ruin"]]],
+["Jan 23 (Sat)",[["Cav MGE Mix","mge"],["4th MW available UTC 0",""],["Pass 7 Clash UTC 13","fight"]]],
+["Jan 24 (Sun)",[["Ancient Ruins UTC 12","ruin"]]],
+["Jan 26 (Tue)",[["Tide of Steel PvP - UTC 0",""],["Karuak (Hard) UTC 0",""],["Ancient Ruins UTC 4","ruin"],["Altar of Darkness UTC 6","ruin"],["Pass 8 (KL) UTC 13","pass"]]],
+["Jan 27 (Wed)",[["AoO Registration","aoo"],["Ancient Ruins UTC 20","ruin"]]],
+["Jan 28 (Thu)",[["AoO Registration","aoo"],["Battle of Peaks bundle UTC 0",""],["Ziggurat Capture UTC 12","site"]]],
+["Jan 29 (Fri)",[["AoO Registration","aoo"],["Ancient Ruins UTC 12","ruin"],["Altar of Darkness UTC 20","ruin"]]],
+["Jan 30 (Sat)",[["AoO Match","aoo"],["Tide of Change PvP - UTC 0",""]]],
+["Jan 31 (Sun)",[["AoO Match","aoo"],["Ancient Ruins UTC 4","ruin"],["Pass 9 UTC 13","pass"]]],
+["Feb 1 (Mon)",[["Inf MGE Training","mge"],["Karuak (Nightmare) UTC 0",""],["Ancient Ruins UTC 20","ruin"]]],
+["Feb 2 (Tue)",[["Inf MGE Barbs","mge"],["Altar of Darkness UTC 10","ruin"]]],
+["Feb 3 (Wed)",[["Inf MGE Gathering","mge"],["Tide of Spring Farming - UTC 0",""],["Ancient Ruins UTC 12","ruin"]]],
+["Feb 4 (Thu)",[["Inf MGE Power","mge"]]],
+["Feb 5 (Fri)",[["Inf MGE KE","mge"],["Ancient Ruins UTC 4","ruin"]]],
+["Feb 6 (Sat)",[["Inf MGE Mix","mge"],["Forts lvl 15 UTC 0",""],["Altar of Darkness UTC 0","ruin"],["Ancient Ruins UTC 20","ruin"]]],
+["Feb 7 (Sun)",[["Tide of Peace PvE - UTC 0",""]]],
+["Feb 8 (Mon)",[["Ancient Ruins UTC 12","ruin"]]],
+["Feb 9 (Tue)",[["Altar of Darkness UTC 14","ruin"]]],
+["Feb 10 (Wed)",[["AoO Registration","aoo"],["Ancient Ruins UTC 4","ruin"]]],
+["Feb 11 (Thu)",[["AoO Registration","aoo"],["Tide of Spring Farming - UTC 0",""],["Ancient Ruins UTC 20","ruin"]]],
+["Feb 12 (Fri)",[["AoO Registration","aoo"]]],
+["Feb 13 (Sat)",[["LK Ends","pass"]]],
+["Feb 14 (Sun)",[["AoO Match","aoo"]]]
+];
+function draw(f){
+const out=E.map(([d,ev])=>{
+const m=ev.filter(x=>f==="all"||x[1]===f||(f==="pass"&&x[1]==="site"));
+return m.length?'<div class="day"><strong>'+d+'</strong><div class="tags">'+m.map(x=>'<span class="t '+x[1]+'">'+x[0]+'</span>').join("")+'</div></div>':"";
+}).join("");
+document.getElementById("list").innerHTML=out;
+}
+document.querySelectorAll("#flt button").forEach(b=>b.onclick=()=>{
+document.querySelectorAll("#flt button").forEach(x=>x.classList.remove("act"));
+b.classList.add("act");
+draw(b.dataset.f);
+});
+draw("all");
+</script>
+</body>
+</html>
