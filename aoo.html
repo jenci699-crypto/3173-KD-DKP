@@ -17,7 +17,7 @@ header,.card{background:var(--card);border:1px solid rgba(217,177,95,.42);border
 h1{font-family:Georgia,serif;font-size:clamp(24px,5vw,34px);color:var(--gold2)}
 .time{display:inline-block;padding:7px 16px;border-radius:99px;background:rgba(16,185,129,.2);border:1px solid #10b981;color:#a7f3d0;font-size:14px;font-weight:700;margin-bottom:12px}
 p{color:var(--txt);font-size:15px;line-height:1.5;margin-bottom:16px}
-.btn{display:inline-block;padding:12px 22px;border-radius:11px;background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d;text-decoration:none;font-weight:800;font-size:14px}
+.btn{display:inline-block;padding:12px 22px;border-radius:11px;background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d;text-decoration:none;font-weight:800;font-size:14px;cursor:pointer}
 footer{text-align:center;font-size:12px;color:var(--mut)}
 </style>
 </head>
@@ -37,9 +37,18 @@ footer{text-align:center;font-size:12px;color:var(--mut)}
 <section class="card">
 <div class="time">Match Start: 12.27 Sunday • 14 UTC</div>
 <p>Sign up by entering your in-game player name in the official application form.</p>
-<a class="btn" href="https://google.com" target="_blank" rel="noopener">Apply for AoO</a>
+<a class="btn" id="aooBtn" target="_blank" rel="noopener">Apply for AoO</a>
 </section>
 <footer>Built for Kingdom #3173 • [T:MD] The Mighty Ducks</footer>
 </main>
+<script>
+const u = [
+  "https://docs.",
+  "https://google.com",
+  "1FAIpQLSeFQRmAuxBBLLWcagtboelHQsB2uN1lXSuTuSQqwHobTgg7WQ",
+  "/viewform?usp=sharing&ouid=112528351169927227638"
+].join("");
+document.getElementById("aooBtn").href = u;
+</script>
 </body>
 </html>
