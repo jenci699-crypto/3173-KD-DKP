@@ -3,92 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kingdom #3173 — KvK DKP Calculator</title>
+<title>Kingdom #3173 — AoO</title>
 <style>
-:root{--gold:#d9b15f;--gold2:#f5d88c;--txt:#eef2f9;--mut:#93a3bf;--acc:#e11d48;--glow:rgba(225,29,72,.35)}
+:root{--gold:#d9b15f;--gold2:#f5d88c;--txt:#eef2f9;--mut:#93a3bf;--card:rgba(13,24,46,.84)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;font-family:system-ui,-apple-system,sans-serif;color:var(--txt);background:radial-gradient(circle at 20% 0%,rgba(217,177,95,.18),transparent 42%),radial-gradient(circle at 85% 10%,var(--glow),transparent 40%),linear-gradient(160deg,#050a14,#0b162c 55%,#070d19);padding:20px 14px 36px;display:flex;justify-content:center}
+body{min-height:100vh;font-family:system-ui,-apple-system,sans-serif;color:var(--txt);background:radial-gradient(circle at 20% 0%,rgba(217,177,95,.18),transparent 42%),linear-gradient(160deg,#050a14,#0b162c 55%,#070d19);padding:18px 14px 36px;display:flex;justify-content:center}
 .w{width:100%;max-width:740px}
-header,.card{background:rgba(13,24,46,.84);border:1px solid rgba(217,177,95,.42);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 12px 34px rgba(0,0,0,.45)}
-header{text-align:center}
-.crest{display:inline-block;padding:4px 12px;border-radius:99px;border:1px solid var(--gold);color:var(--gold2);font-size:12px;letter-spacing:.16em;font-weight:700;margin-bottom:8px;background:rgba(217,177,95,.12)}
-h1{font-family:Georgia,serif;font-size:clamp(26px,5vw,36px);color:var(--gold2)}
-.sub{color:var(--mut);font-size:13px;margin-top:4px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold2);margin-bottom:5px;font-weight:700}
-input{width:100%;padding:12px 13px;border-radius:11px;border:1px solid rgba(217,177,95,.35);background:rgba(5,10,20,.82);color:#fff;font-size:16px;font-weight:600;outline:none}
-input:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(217,177,95,.22)}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
-.pct{font-size:clamp(36px,7vw,54px);font-weight:800;line-height:1}
-.badge{padding:6px 13px;border-radius:99px;font-size:12px;font-weight:700;background:var(--glow);border:1px solid var(--acc)}
-.bar{height:15px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:16px}
-.fill{height:100%;width:0;background:var(--acc);box-shadow:0 0 16px var(--glow);transition:width .25s,background .25s}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
-.st{padding:12px;border-radius:11px;background:rgba(5,10,20,.58);border:1px solid rgba(255,255,255,.08)}
-.st span{display:block;font-size:11px;color:var(--mut);margin-bottom:3px}
-.st strong{font-size:17px}
-.slbl{font-size:12px;color:var(--mut);margin-bottom:6px}
-.sbar{display:flex;height:9px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.08);margin-bottom:14px}
-#s4{background:#38bdf8}#s5{background:#f59e0b}#sd{background:#f43f5e}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-button{flex:1 1 150px;padding:12px;border-radius:11px;font-weight:700;font-size:14px;cursor:pointer;border:1px solid var(--gold)}
-.cp{background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d}
-.rs{background:transparent;color:var(--gold2)}
+nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
+nav a{padding:6px 12px;border-radius:99px;border:1px solid rgba(217,177,95,.42);background:var(--card);color:var(--gold2);text-decoration:none;font-size:12px;font-weight:700}
+nav a.act,nav a:hover{background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d}
+header,.card{background:var(--card);border:1px solid rgba(217,177,95,.42);border-radius:18px;padding:22px;margin-bottom:14px;box-shadow:0 12px 34px rgba(0,0,0,.45);text-align:center}
+.crest{display:inline-block;padding:4px 12px;border-radius:99px;border:1px solid var(--gold);color:var(--gold2);font-size:11px;letter-spacing:.12em;font-weight:700;margin-bottom:8px;background:rgba(217,177,95,.12)}
+h1{font-family:Georgia,serif;font-size:clamp(24px,5vw,34px);color:var(--gold2)}
+.time{display:inline-block;padding:7px 16px;border-radius:99px;background:rgba(16,185,129,.2);border:1px solid #10b981;color:#a7f3d0;font-size:14px;font-weight:700;margin-bottom:12px}
+p{color:var(--txt);font-size:15px;line-height:1.5;margin-bottom:16px}
+.btn{display:inline-block;padding:12px 22px;border-radius:11px;background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d;text-decoration:none;font-weight:800;font-size:14px}
 footer{text-align:center;font-size:12px;color:var(--mut)}
 </style>
 </head>
 <body>
 <main class="w">
+<nav>
+<a href="index.html">Home</a>
+<a href="dkp.html">DKP</a>
+<a href="mge.html">MGE</a>
+<a class="act" href="aoo.html">AoO</a>
+<a href="calendar.html">Calendar</a>
+</nav>
 <header>
-<div class="crest">⚔️ KINGDOM #3173</div>
-<h1>KINGDOM #3173</h1>
-<p class="sub">Official KvK DKP Tracker &amp; Performance Calculator</p>
+<div class="crest">[T:MD] The Mighty Ducks</div>
+<h1>ARK OF OSIRIS (AoO)</h1>
 </header>
-<section class="card grid">
-<div><label for="power">🛡️ Starting Power</label><input id="power" inputmode="numeric" placeholder="60,000,000"></div>
-<div><label for="t4">⚔️ T4 Kills (×4)</label><input id="t4" inputmode="numeric" placeholder="2,500,000"></div>
-<div><label for="t5">🔥 T5 Kills (×10)</label><input id="t5" inputmode="numeric" placeholder="1,200,000"></div>
-<div><label for="dead">💀 Dead Troops (×15)</label><input id="dead" inputmode="numeric" placeholder="500,000"></div>
-</section>
 <section class="card">
-<div class="top"><div class="pct" id="pct">0.0%</div><div class="badge" id="bdg">Rally Needed / Below Target</div></div>
-<div class="bar"><div class="fill" id="fill"></div></div>
-<div class="stats">
-<div class="st"><span>Required DKP (Power × 0.8)</span><strong id="req">0</strong></div>
-<div class="st"><span>Current DKP</span><strong id="cur">0</strong></div>
-<div class="st"><span id="dlbl">Remaining DKP Needed</span><strong id="dif">0</strong></div>
-</div>
-<div class="slbl" id="stxt">DKP Breakdown: T4 0% • T5 0% • Dead 0%</div>
-<div class="sbar"><div id="s4"></div><div id="s5"></div><div id="sd"></div></div>
-<div class="btns">
-<button class="cp" id="cp" type="button">Copy Result for Discord</button>
-<button class="rs" id="rs" type="button">Reset Stats</button>
-</div>
+<div class="time">Match Start: 12.27 Sunday • 14 UTC</div>
+<p>Sign up by entering your in-game player name in the official application form.</p>
+<a class="btn" href="https://google.com" target="_blank" rel="noopener">Apply for AoO</a>
 </section>
-<footer>Built for Kingdom #3173 • Fight with Honor</footer>
+<footer>Built for Kingdom #3173 • [T:MD] The Mighty Ducks</footer>
 </main>
-<script>
-const ids=["power","t4","t5","dead"],$=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString("en-US"),num=v=>Number(String(v).replace(/[^\d]/g,""))||0;
-let sum="";
-function upd(){
-const p=num($("power").value),t4=num($("t4").value),t5=num($("t5").value),d=num($("dead").value);
-const k4=t4*4,k5=t5*10,kd=d*15,req=p*0.8,cur=k4+k5+kd,pct=req>0?cur/req*100:0;
-const r=document.documentElement.style,b=$("bdg");
-if(pct>=100){r.setProperty("--acc","#10b981");r.setProperty("--glow","rgba(16,185,129,.35)");b.textContent="3173 KvK Warrior / Goal Achieved";}
-else if(pct>=80){r.setProperty("--acc","#f59e0b");r.setProperty("--glow","rgba(245,158,11,.35)");b.textContent="Close to Victory";}
-else{r.setProperty("--acc","#e11d48");r.setProperty("--glow","rgba(225,29,72,.35)");b.textContent="Rally Needed / Below Target";}
-$("pct").textContent=pct.toFixed(1)+"%";$("fill").style.width=Math.min(pct,100)+"%";
-$("req").textContent=fmt(req);$("cur").textContent=fmt(cur);
-const rem=req-cur;$("dlbl").textContent=rem>=0?"Remaining DKP Needed":"Surplus DKP";$("dif").textContent=fmt(Math.abs(rem));
-const p4=cur>0?k4/cur*100:0,p5=cur>0?k5/cur*100:0,pd=cur>0?kd/cur*100:0;
-$("s4").style.width=p4+"%";$("s5").style.width=p5+"%";$("sd").style.width=pd+"%";
-$("stxt").textContent="DKP Breakdown: T4 "+p4.toFixed(0)+"% • T5 "+p5.toFixed(0)+"% • Dead "+pd.toFixed(0)+"%";
-sum="[KD 3173] DKP: "+fmt(cur)+" / "+fmt(req)+" ("+pct.toFixed(1)+"%) | T4: "+fmt(t4)+" | T5: "+fmt(t5)+" | Dead: "+fmt(d);
-}
-ids.forEach(i=>$(i).addEventListener("input",e=>{const v=e.target.value.replace(/[^\d]/g,"");e.target.value=v?fmt(Number(v)):"";upd();}));
-$("rs").onclick=()=>{ids.forEach(i=>$(i).value="");upd();};
-$("cp").onclick=async()=>{try{await navigator.clipboard.writeText(sum);$("cp").textContent="Copied!";setTimeout(()=>$("cp").textContent="Copy Result for Discord",1500);}catch{$("cp").textContent="Copy failed";}};
-upd();
-</script>
 </body>
 </html>
