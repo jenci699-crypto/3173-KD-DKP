@@ -18,6 +18,7 @@ header{text-align:center}
 h1{font-family:Georgia,serif;font-size:clamp(24px,5vw,32px);color:var(--gold2)}
 .sub{color:var(--mut);font-size:13px;margin-top:4px}
 .day{padding:11px 12px;border-radius:11px;background:rgba(5,10,20,.62);border:1px solid rgba(255,255,255,.08);margin-bottom:8px}
+.day.today{border-color:var(--gold2);box-shadow:0 0 14px rgba(217,177,95,.25)}
 .day strong{display:block;color:var(--gold2);font-size:13px;margin-bottom:5px}
 .tags{display:flex;flex-wrap:wrap;gap:5px}
 .t{font-size:11px;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.08)}
@@ -27,6 +28,7 @@ h1{font-family:Georgia,serif;font-size:clamp(24px,5vw,32px);color:var(--gold2)}
 .mge{background:rgba(234,179,8,.2);border:1px solid #facc15}
 .aoo{background:rgba(16,185,129,.22);border:1px solid #34d399}
 .ruin{background:rgba(14,165,233,.2);border:1px solid #38bdf8}
+.empty{color:var(--mut);font-size:13px;text-align:center}
 footer{text-align:center;font-size:12px;color:var(--mut)}
 </style>
 </head>
@@ -42,7 +44,7 @@ footer{text-align:center;font-size:12px;color:var(--mut)}
 <header>
 <div class="crest">[T:MD] The Mighty Ducks</div>
 <h1>TIDES OF WAR CALENDAR</h1>
-<p class="sub">Kingdom #3173 • 2026/12/21 – 2027/02/14 (UTC)</p>
+<p class="sub">Kingdom #3173 • Upcoming Events (UTC)</p>
 </header>
 <div class="flt" id="flt">
 <button class="act" data-f="all">All</button>
@@ -57,68 +59,71 @@ footer{text-align:center;font-size:12px;color:var(--mut)}
 </main>
 <script>
 const E=[
-["Dec 21 (Mon)",[["Arc MGE Training","mge"],["Matchmaking",""]]],
-["Dec 22 (Tue)",[["Arc MGE Barbs","mge"],["Matchmaking",""]]],
-["Dec 23 (Wed)",[["Arc MGE Gathering","mge"],["Matchmaking Reveal UTC 0",""],["Diplomacy",""]]],
-["Dec 24 (Thu)",[["Arc MGE Power","mge"],["Diplomacy",""]]],
-["Dec 25 (Fri)",[["LK Opens • Power Scan","pass"],["Pre-KvK Marauders",""],["Tide of Peace PvE - UTC 0",""]]],
-["Dec 26 (Sat)",[["Arc MGE Mix","mge"],["Pre-KvK Marauders",""],["Karuak (Easy) UTC 0",""],["Camps Capture UTC 12","site"]]],
-["Dec 27 (Sun)",[["Pre-KvK Encampments",""]]],
-["Dec 28 (Mon)",[["Pre-KvK Encampments",""],["RCF - Coalition 4+1 UTC 12","site"]]],
-["Dec 29 (Tue)",[["Pre-KvK Training",""],["Tide of Spring Farming - UTC 0",""]]],
-["Dec 30 (Wed)",[["AoO Registration","aoo"],["Pre-KvK Training",""],["Ancient Ruins UTC 12","ruin"]]],
-["Dec 31 (Thu)",[["AoO Registration","aoo"]]],
-["Jan 1 (Fri)",[["AoO Registration","aoo"],["Ancient Ruins UTC 4","ruin"]]],
-["Jan 2 (Sat)",[["AoO Match","aoo"],["Tide of Unity PvP - UTC 0",""],["Ancient Ruins UTC 20","ruin"]]],
-["Jan 3 (Sun)",[["AoO Match","aoo"],["1st MW available UTC 0",""],["Pass 4 (Z5) UTC 13","fight"]]],
-["Jan 4 (Mon)",[["Lead MGE Training","mge"],["Ancient Ruins UTC 12","ruin"]]],
-["Jan 5 (Tue)",[["Lead MGE Barbs","mge"],["Hierons Capture UTC 12","site"]]],
-["Jan 6 (Wed)",[["Lead MGE Gathering","mge"],["Tide of Steel PvP - UTC 0",""],["Ancient Ruins UTC 4","ruin"]]],
-["Jan 7 (Thu)",[["Lead MGE Power","mge"],["Sanctuary Capture UTC 12","site"],["Ancient Ruins UTC 20","ruin"]]],
-["Jan 8 (Fri)",[["Lead MGE KE","mge"]]],
-["Jan 9 (Sat)",[["Lead MGE Mix","mge"],["Karuak (Normal) UTC 0",""],["Forts lvl 12 UTC 0",""],["Ancient Ruins UTC 12","ruin"]]],
-["Jan 10 (Sun)",[["Tide of Spring Farming - UTC 0",""]]],
-["Jan 11 (Mon)",[["2nd MW available UTC 0",""],["Ancient Ruins UTC 4","ruin"],["Pass 5 (Free Z6) UTC 13","pass"]]],
-["Jan 12 (Tue)",[["Ancient Ruins UTC 20","ruin"]]],
-["Jan 13 (Wed)",[["AoO Registration","aoo"],["3rd MW available UTC 0",""],["Pass 6 (Altars) UTC 13","pass"]]],
-["Jan 14 (Thu)",[["AoO Registration","aoo"],["Tide of Steel PvP - UTC 0",""],["Ancient Ruins UTC 12","ruin"]]],
-["Jan 15 (Fri)",[["AoO Registration","aoo"],["Altar of Darkness UTC 12","fight"]]],
-["Jan 16 (Sat)",[["AoO Match","aoo"],["Ancient Ruins UTC 4","ruin"],["Circles Capture UTC 12","site"]]],
-["Jan 17 (Sun)",[["AoO Match","aoo"],["Ancient Ruins UTC 20","ruin"]]],
-["Jan 18 (Mon)",[["Cav MGE Training","mge"],["Tide of Peace PvE - UTC 0",""],["Forts lvl 13 UTC 0",""]]],
-["Jan 19 (Tue)",[["Cav MGE Barbs","mge"],["Altar of Darkness UTC 2","fight"],["Ancient Ruins UTC 12","ruin"]]],
-["Jan 20 (Wed)",[["Cav MGE Gathering","mge"]]],
-["Jan 21 (Thu)",[["Cav MGE Power","mge"],["Forts lvl 14 UTC 0",""],["Ancient Ruins UTC 4","ruin"]]],
-["Jan 22 (Fri)",[["Cav MGE KE","mge"],["Tide of Change PvP - UTC 0",""],["Altar of Darkness UTC 16","fight"],["Ancient Ruins UTC 20","ruin"]]],
-["Jan 23 (Sat)",[["Cav MGE Mix","mge"],["4th MW available UTC 0",""],["Pass 7 Clash UTC 13","fight"]]],
-["Jan 24 (Sun)",[["Ancient Ruins UTC 12","ruin"]]],
-["Jan 26 (Tue)",[["Tide of Steel PvP - UTC 0",""],["Karuak (Hard) UTC 0",""],["Ancient Ruins UTC 4","ruin"],["Altar of Darkness UTC 6","ruin"],["Pass 8 (KL) UTC 13","pass"]]],
-["Jan 27 (Wed)",[["AoO Registration","aoo"],["Ancient Ruins UTC 20","ruin"]]],
-["Jan 28 (Thu)",[["AoO Registration","aoo"],["Battle of Peaks bundle UTC 0",""],["Ziggurat Capture UTC 12","site"]]],
-["Jan 29 (Fri)",[["AoO Registration","aoo"],["Ancient Ruins UTC 12","ruin"],["Altar of Darkness UTC 20","ruin"]]],
-["Jan 30 (Sat)",[["AoO Match","aoo"],["Tide of Change PvP - UTC 0",""]]],
-["Jan 31 (Sun)",[["AoO Match","aoo"],["Ancient Ruins UTC 4","ruin"],["Pass 9 UTC 13","pass"]]],
-["Feb 1 (Mon)",[["Inf MGE Training","mge"],["Karuak (Nightmare) UTC 0",""],["Ancient Ruins UTC 20","ruin"]]],
-["Feb 2 (Tue)",[["Inf MGE Barbs","mge"],["Altar of Darkness UTC 10","ruin"]]],
-["Feb 3 (Wed)",[["Inf MGE Gathering","mge"],["Tide of Spring Farming - UTC 0",""],["Ancient Ruins UTC 12","ruin"]]],
-["Feb 4 (Thu)",[["Inf MGE Power","mge"]]],
-["Feb 5 (Fri)",[["Inf MGE KE","mge"],["Ancient Ruins UTC 4","ruin"]]],
-["Feb 6 (Sat)",[["Inf MGE Mix","mge"],["Forts lvl 15 UTC 0",""],["Altar of Darkness UTC 0","ruin"],["Ancient Ruins UTC 20","ruin"]]],
-["Feb 7 (Sun)",[["Tide of Peace PvE - UTC 0",""]]],
-["Feb 8 (Mon)",[["Ancient Ruins UTC 12","ruin"]]],
-["Feb 9 (Tue)",[["Altar of Darkness UTC 14","ruin"]]],
-["Feb 10 (Wed)",[["AoO Registration","aoo"],["Ancient Ruins UTC 4","ruin"]]],
-["Feb 11 (Thu)",[["AoO Registration","aoo"],["Tide of Spring Farming - UTC 0",""],["Ancient Ruins UTC 20","ruin"]]],
-["Feb 12 (Fri)",[["AoO Registration","aoo"]]],
-["Feb 13 (Sat)",[["LK Ends","pass"]]],
-["Feb 14 (Sun)",[["AoO Match","aoo"]]]
+["2026-12-21","Dec 21 (Mon)",[["Matchmaking",""]]],
+["2026-12-22","Dec 22 (Tue)",[["Matchmaking",""]]],
+["2026-12-23","Dec 23 (Wed)",[["AoO Registration","aoo"],["Matchmaking Reveal UTC 0",""],["Diplomacy",""]]],
+["2026-12-24","Dec 24 (Thu)",[["AoO Registration","aoo"],["Diplomacy",""]]],
+["2026-12-25","Dec 25 (Fri)",[["LK Opens • Power Scan","pass"],["AoO Registration","aoo"],["Pre-KvK Marauders",""],["Tide of Peace PvE - UTC 0",""]]],
+["2026-12-26","Dec 26 (Sat)",[["AoO Match","aoo"],["Pre-KvK Marauders",""],["Karuak (Easy) UTC 0",""],["Camps Capture UTC 12","site"]]],
+["2026-12-27","Dec 27 (Sun)",[["AoO Match","aoo"],["Pre-KvK Encampments",""]]],
+["2026-12-28","Dec 28 (Mon)",[["Lead MGE Training","mge"],["Pre-KvK Encampments",""],["RCF - Coalition 4+1 UTC 12","site"]]],
+["2026-12-29","Dec 29 (Tue)",[["Lead MGE Barbs","mge"],["Pre-KvK Training",""],["Tide of Spring Farming - UTC 0",""]]],
+["2026-12-30","Dec 30 (Wed)",[["Lead MGE Gathering","mge"],["Pre-KvK Training",""],["Ancient Ruins UTC 12","ruin"]]],
+["2026-12-31","Dec 31 (Thu)",[["Lead MGE Power","mge"]]],
+["2027-01-01","Jan 1 (Fri)",[["Lead MGE KE","mge"],["Ancient Ruins UTC 4","ruin"]]],
+["2027-01-02","Jan 2 (Sat)",[["Lead MGE Mix","mge"],["Tide of Unity PvP - UTC 0",""],["Ancient Ruins UTC 20","ruin"]]],
+["2027-01-03","Jan 3 (Sun)",[["1st MW available UTC 0",""],["Pass 4 (Z5) UTC 13","fight"]]],
+["2027-01-04","Jan 4 (Mon)",[["Ancient Ruins UTC 12","ruin"]]],
+["2027-01-05","Jan 5 (Tue)",[["Hierons Capture UTC 12","site"]]],
+["2027-01-06","Jan 6 (Wed)",[["AoO Registration","aoo"],["Tide of Steel PvP - UTC 0",""],["Ancient Ruins UTC 4","ruin"]]],
+["2027-01-07","Jan 7 (Thu)",[["AoO Registration","aoo"],["Sanctuary Capture UTC 12","site"],["Ancient Ruins UTC 20","ruin"]]],
+["2027-01-08","Jan 8 (Fri)",[["AoO Registration","aoo"]]],
+["2027-01-09","Jan 9 (Sat)",[["AoO Match","aoo"],["Karuak (Normal) UTC 0",""],["Forts lvl 12 UTC 0",""],["Ancient Ruins UTC 12","ruin"]]],
+["2027-01-10","Jan 10 (Sun)",[["AoO Match","aoo"],["Tide of Spring Farming - UTC 0",""]]],
+["2027-01-11","Jan 11 (Mon)",[["Cav MGE Training","mge"],["2nd MW available UTC 0",""],["Ancient Ruins UTC 4","ruin"],["Pass 5 (Free Z6) UTC 13","pass"]]],
+["2027-01-12","Jan 12 (Tue)",[["Cav MGE Barbs","mge"],["Ancient Ruins UTC 20","ruin"]]],
+["2027-01-13","Jan 13 (Wed)",[["Cav MGE Gathering","mge"],["3rd MW available UTC 0",""],["Pass 6 (Altars) UTC 13","pass"]]],
+["2027-01-14","Jan 14 (Thu)",[["Cav MGE Power","mge"],["Tide of Steel PvP - UTC 0",""],["Ancient Ruins UTC 12","ruin"]]],
+["2027-01-15","Jan 15 (Fri)",[["Cav MGE KE","mge"],["Altar of Darkness UTC 12","fight"]]],
+["2027-01-16","Jan 16 (Sat)",[["Cav MGE Mix","mge"],["Ancient Ruins UTC 4","ruin"],["Circles Capture UTC 12","site"]]],
+["2027-01-17","Jan 17 (Sun)",[["Ancient Ruins UTC 20","ruin"]]],
+["2027-01-18","Jan 18 (Mon)",[["Tide of Peace PvE - UTC 0",""],["Forts lvl 13 UTC 0",""]]],
+["2027-01-19","Jan 19 (Tue)",[["Altar of Darkness UTC 2","fight"],["Ancient Ruins UTC 12","ruin"]]],
+["2027-01-20","Jan 20 (Wed)",[["AoO Registration","aoo"]]],
+["2027-01-21","Jan 21 (Thu)",[["AoO Registration","aoo"],["Forts lvl 14 UTC 0",""],["Ancient Ruins UTC 4","ruin"]]],
+["2027-01-22","Jan 22 (Fri)",[["AoO Registration","aoo"],["Tide of Change PvP - UTC 0",""],["Altar of Darkness UTC 16","fight"],["Ancient Ruins UTC 20","ruin"]]],
+["2027-01-23","Jan 23 (Sat)",[["AoO Match","aoo"],["4th MW available UTC 0",""],["Pass 7 Clash UTC 13","fight"]]],
+["2027-01-24","Jan 24 (Sun)",[["AoO Match","aoo"],["Ancient Ruins UTC 12","ruin"]]],
+["2027-01-25","Jan 25 (Mon)",[["Inf MGE Training","mge"]]],
+["2027-01-26","Jan 26 (Tue)",[["Inf MGE Barbs","mge"],["Tide of Steel PvP - UTC 0",""],["Karuak (Hard) UTC 0",""],["Ancient Ruins UTC 4","ruin"],["Altar of Darkness UTC 6","ruin"],["Pass 8 (KL) UTC 13","pass"]]],
+["2027-01-27","Jan 27 (Wed)",[["Inf MGE Gathering","mge"],["Ancient Ruins UTC 20","ruin"]]],
+["2027-01-28","Jan 28 (Thu)",[["Inf MGE Power","mge"],["Battle of Peaks bundle UTC 0",""],["Ziggurat Capture UTC 12","site"]]],
+["2027-01-29","Jan 29 (Fri)",[["Inf MGE KE","mge"],["Ancient Ruins UTC 12","ruin"],["Altar of Darkness UTC 20","ruin"]]],
+["2027-01-30","Jan 30 (Sat)",[["Inf MGE Mix","mge"],["Tide of Change PvP - UTC 0",""]]],
+["2027-01-31","Jan 31 (Sun)",[["Ancient Ruins UTC 4","ruin"],["Pass 9 UTC 13","pass"]]],
+["2027-02-01","Feb 1 (Mon)",[["Karuak (Nightmare) UTC 0",""],["Ancient Ruins UTC 20","ruin"]]],
+["2027-02-02","Feb 2 (Tue)",[["Altar of Darkness UTC 10","ruin"]]],
+["2027-02-03","Feb 3 (Wed)",[["AoO Registration","aoo"],["Tide of Spring Farming - UTC 0",""],["Ancient Ruins UTC 12","ruin"]]],
+["2027-02-04","Feb 4 (Thu)",[["AoO Registration","aoo"]]],
+["2027-02-05","Feb 5 (Fri)",[["AoO Registration","aoo"],["Ancient Ruins UTC 4","ruin"]]],
+["2027-02-06","Feb 6 (Sat)",[["AoO Match","aoo"],["Forts lvl 15 UTC 0",""],["Altar of Darkness UTC 0","ruin"],["Ancient Ruins UTC 20","ruin"]]],
+["2027-02-07","Feb 7 (Sun)",[["AoO Match","aoo"],["Tide of Peace PvE - UTC 0",""]]],
+["2027-02-08","Feb 8 (Mon)",[["Arc MGE Training","mge"],["Ancient Ruins UTC 12","ruin"]]],
+["2027-02-09","Feb 9 (Tue)",[["Arc MGE Barbs","mge"],["Altar of Darkness UTC 14","ruin"]]],
+["2027-02-10","Feb 10 (Wed)",[["Arc MGE Gathering","mge"],["Ancient Ruins UTC 4","ruin"]]],
+["2027-02-11","Feb 11 (Thu)",[["Arc MGE Power","mge"],["Tide of Spring Farming - UTC 0",""],["Ancient Ruins UTC 20","ruin"]]],
+["2027-02-12","Feb 12 (Fri)",[["Arc MGE KE","mge"]]],
+["2027-02-13","Feb 13 (Sat)",[["Arc MGE Mix","mge"],["LK Ends","pass"]]]
 ];
+const today=new Date().toISOString().slice(0,10);
 function draw(f){
-const out=E.map(([d,ev])=>{
+const out=E.filter(([iso])=>iso>=today).map(([iso,d,ev])=>{
 const m=ev.filter(x=>f==="all"||x[1]===f||(f==="pass"&&x[1]==="site"));
-return m.length?'<div class="day"><strong>'+d+'</strong><div class="tags">'+m.map(x=>'<span class="t '+x[1]+'">'+x[0]+'</span>').join("")+'</div></div>':"";
+const cls=iso===today?"day today":"day";
+const lbl=iso===today?d+" • TODAY":d;
+return m.length?'<div class="'+cls+'"><strong>'+lbl+'</strong><div class="tags">'+m.map(x=>'<span class="t '+x[1]+'">'+x[0]+'</span>').join("")+'</div></div>':"";
 }).join("");
-document.getElementById("list").innerHTML=out;
+document.getElementById("list").innerHTML=out||'<p class="empty">No upcoming events in this filter.</p>';
 }
 document.querySelectorAll("#flt button").forEach(b=>b.onclick=()=>{
 document.querySelectorAll("#flt button").forEach(x=>x.classList.remove("act"));
