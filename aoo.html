@@ -12,12 +12,20 @@ body{min-height:100vh;font-family:system-ui,-apple-system,sans-serif;color:var(-
 nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
 nav a{padding:6px 12px;border-radius:99px;border:1px solid rgba(217,177,95,.42);background:var(--card);color:var(--gold2);text-decoration:none;font-size:12px;font-weight:700}
 nav a.act,nav a:hover{background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d}
-header,.card{background:var(--card);border:1px solid rgba(217,177,95,.42);border-radius:18px;padding:22px;margin-bottom:14px;box-shadow:0 12px 34px rgba(0,0,0,.45);text-align:center}
+header,.card{background:var(--card);border:1px solid rgba(217,177,95,.42);border-radius:18px;padding:20px;margin-bottom:14px;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+header,.hero{text-align:center}
 .crest{display:inline-block;padding:4px 12px;border-radius:99px;border:1px solid var(--gold);color:var(--gold2);font-size:11px;letter-spacing:.12em;font-weight:700;margin-bottom:8px;background:rgba(217,177,95,.12)}
 h1{font-family:Georgia,serif;font-size:clamp(24px,5vw,34px);color:var(--gold2)}
+h2{font-family:Georgia,serif;font-size:17px;color:var(--gold2)}
 .time{display:inline-block;padding:7px 16px;border-radius:99px;background:rgba(16,185,129,.2);border:1px solid #10b981;color:#a7f3d0;font-size:14px;font-weight:700;margin-bottom:12px}
 p{color:var(--txt);font-size:15px;line-height:1.5;margin-bottom:16px}
 .btn{display:inline-block;padding:12px 22px;border-radius:11px;background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d;text-decoration:none;font-weight:800;font-size:14px;cursor:pointer}
+.lhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.cnt{padding:4px 11px;border-radius:99px;border:1px solid var(--gold);color:var(--gold2);font-size:12px;font-weight:700;background:rgba(217,177,95,.12)}
+.plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.pitem{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:10px;background:rgba(5,10,20,.62);border:1px solid rgba(255,255,255,.08);font-size:14px;font-weight:600;word-break:break-word}
+.num{color:var(--gold2);font-size:12px;min-width:22px}
+.empty{color:var(--mut);font-size:14px;text-align:center;margin:6px 0 0}
 footer{text-align:center;font-size:12px;color:var(--mut)}
 </style>
 </head>
@@ -34,18 +42,99 @@ footer{text-align:center;font-size:12px;color:var(--mut)}
 <div class="crest">[T:MD] The Mighty Ducks</div>
 <h1>ARK OF OSIRIS (AoO)</h1>
 </header>
-<section class="card">
+<section class="card hero">
 <div class="time">Match Start: 12.27 Sunday • 14 UTC</div>
 <p>Sign up by entering your in-game player name in the official application form.</p>
 <a class="btn" id="aooBtn" target="_blank" rel="noopener">Apply for AoO</a>
 </section>
+<section class="card">
+<div class="lhead">
+<h2>Signed-up Players</h2>
+<span class="cnt" id="cnt">0</span>
+</div>
+<div id="list"><p class="empty">Loading sign-ups...</p></div>
+</section>
 <footer>Built for Kingdom #3173 • [T:MD] The Mighty Ducks</footer>
 </main>
 <script>
-const p = ["https", "://", "docs", ".", "goo", "gle", ".", "com", "/", "forms", "/", "d", "/", "e", "/"];
-const id = "1FAIpQLSeFQRmAuxBBLLWcagtboelHQsB2uN1lXSuTuSQqwHobTgg7WQ";
-const q = "/viewform?usp=sharing&ouid=112528351169927227638";
-document.getElementById("aooBtn").href = p.join("") + id + q;
+const host = ["https", "://", "docs", ".", "goo", "gle", ".", "com"].join("");
+const formId = "1FAIpQLSeFQRmAuxBBLLWcagtboelHQsB2uN1lXSuTuSQqwHobTgg7WQ";
+document.getElementById("aooBtn").href =
+  host + "/forms/d/e/" + formId + "/viewform?usp=sharing&ouid=112528351169927227638";
+
+const csvId = "2PACX-1vTof8BAvDz1uPA30ZetL57Qshlp16XPoshKTxu59pulRS0bpbgwXJZRvR8ZreQwi0okdxyxK91Hh6yZ";
+const csvUrl =
+  host + "/spreadsheets/d/e/" + csvId + "/pub?gid=1086160760&single=true&output=csv";
+const SINCE = "20261221";
+
+function parseLine(line) {
+  const out = [];
+  let cur = "", q = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (q && line[i + 1] === '"') { cur += '"'; i++; }
+      else { q = !q; }
+    } else if (ch === "," && !q) {
+      out.push(cur); cur = "";
+    } else {
+      cur += ch;
+    }
+  }
+  out.push(cur);
+  return out;
+}
+
+function dateKey(ts) {
+  const m = String(ts || "").match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+  if (!m) return "";
+  return m[1] + m[2].padStart(2, "0") + m[3].padStart(2, "0");
+}
+
+async function loadSignups() {
+  const box = document.getElementById("list");
+  const cnt = document.getElementById("cnt");
+  try {
+    const res = await fetch(csvUrl + "&t=" + Date.now());
+    const text = await res.text();
+    const lines = text.split(/\r?\n/).filter(Boolean).slice(1);
+    const names = [];
+    for (const line of lines) {
+      const cols = parseLine(line);
+      const dk = dateKey(cols[0]);
+      const name = (cols[1] || "").trim();
+      if (dk && dk >= SINCE && name) names.push(name);
+    }
+    cnt.textContent = names.length;
+    box.innerHTML = "";
+    if (!names.length) {
+      const p = document.createElement("p");
+      p.className = "empty";
+      p.textContent = "No sign-ups yet for this match.";
+      box.appendChild(p);
+      return;
+    }
+    const grid = document.createElement("div");
+    grid.className = "plist";
+    names.forEach((n, i) => {
+      const item = document.createElement("div");
+      item.className = "pitem";
+      const num = document.createElement("span");
+      num.className = "num";
+      num.textContent = (i + 1) + ".";
+      const txt = document.createElement("span");
+      txt.textContent = n;
+      item.appendChild(num);
+      item.appendChild(txt);
+      grid.appendChild(item);
+    });
+    box.appendChild(grid);
+  } catch {
+    box.innerHTML = '<p class="empty">Could not load sign-ups right now.</p>';
+  }
+}
+
+loadSignups();
 </script>
 </body>
 </html>
