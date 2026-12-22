@@ -1,0 +1,6 @@
+<svg xmlns="http://w3.org" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#070d19"/>
+  <rect x="24" y="24" width="464" height="464" rx="92" fill="#0d182e" stroke="#d9b15f" stroke-width="14"/>
+  <text x="256" y="220" text-anchor="middle" fill="#f5d88c" font-family="Georgia,serif" font-size="64" font-weight="700">KD</text>
+  <text x="256" y="340" text-anchor="middle" fill="#d9b15f" font-family="Georgia,serif" font-size="138" font-weight="700">3173</text>
+</svg>
