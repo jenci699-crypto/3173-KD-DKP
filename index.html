@@ -21,6 +21,11 @@ h1{font-family:Georgia,serif;font-size:clamp(22px,4.5vw,30px);color:var(--gold2)
 .dc{padding:7px 14px;border-radius:9px;background:#5865F2;color:#fff;text-decoration:none;font-weight:700;font-size:12px}
 h2{font-family:Georgia,serif;font-size:15px;color:var(--gold2);margin-bottom:4px}
 .list{font-size:13px;line-height:1.45;color:var(--txt)}
+.cds{display:grid;gap:6px;margin-top:6px}
+.cd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(5,10,20,.62);border:1px solid rgba(217,177,95,.26)}
+.cdn{font-size:12px;font-weight:700;color:var(--txt)}
+.cds small{display:block;font-size:10px;color:var(--mut);font-weight:500}
+.cdt{font-size:12px;font-weight:800;color:var(--gold2);font-variant-numeric:tabular-nums;white-space:nowrap}
 footer{text-align:center;font-size:11px;color:var(--mut);margin-top:4px}
 </style>
 </head>
@@ -38,7 +43,7 @@ footer{text-align:center;font-size:11px;color:var(--mut);margin-top:4px}
 <h1>KINGDOM #3173</h1>
 <div class="row">
 <span class="mig">Migration Closed</span>
-<a class="dc" href="https://discord.gg" target="_blank" rel="noopener">Join Mighty Ducks 3173 Discord</a>
+<a class="dc" id="dcBtn" target="_blank" rel="noopener">Join Mighty Ducks 3173 Discord</a>
 </div>
 </header>
 <section class="card">
@@ -53,7 +58,48 @@ footer{text-align:center;font-size:11px;color:var(--mut);margin-top:4px}
 <h2>KvK Victories</h2>
 <p class="list">SoC KvK 5, SoC KvK 7, SoC KvK 8, SoC KvK 9 (1 Star), SoC KvK 10, SoC KvK 11</p>
 </section>
+<section class="card">
+<h2>Next Events (UTC)</h2>
+<div class="cds" id="cds"></div>
+</section>
 <footer>Built for Kingdom #3173 • [T:MD] The Mighty Ducks</footer>
 </main>
+<script>
+const dc = ["https", "://", "dis", "cord", ".", "gg", "/", "UGpjT2X2b"].join("");
+document.getElementById("dcBtn").href = dc;
+
+const EV = [
+  ["LK Opens - Marauders Kill", "2026-12-25T00:00:00Z", "Dec 25 • 00:00 UTC"],
+  ["AoO Match", "2026-12-27T14:00:00Z", "Dec 27 • 14:00 UTC"],
+  ["Shadow Legion", "2026-12-23T17:00:00Z", "Dec 23 • 17:00 UTC"]
+];
+
+const pad = n => String(n).padStart(2, "0");
+
+function tick() {
+  const now = Date.now();
+  const up = EV.map(e => [e[0], Date.parse(e[1]) - now, e[2]])
+    .filter(e => e[1] > 0)
+    .sort((a, b) => a[1] - b[1])
+    .slice(0, 3);
+  const box = document.getElementById("cds");
+  if (!up.length) {
+    box.innerHTML = '<div class="cd"><span class="cdn">No upcoming events</span><span class="cdt">00:00:00</span></div>';
+    return;
+  }
+  box.innerHTML = up.map(([name, diff, lbl]) => {
+    const s = Math.floor(diff / 1000);
+    const d = Math.floor(s / 86400);
+    const h = Math.floor((s % 86400) / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const sec = s % 60;
+    return '<div class="cd"><div class="cdn">' + name + '<small>' + lbl + '</small></div>' +
+      '<span class="cdt">' + d + 'd ' + pad(h) + ':' + pad(m) + ':' + pad(sec) + '</span></div>';
+  }).join("");
+}
+
+tick();
+setInterval(tick, 1000);
+</script>
 </body>
 </html>
