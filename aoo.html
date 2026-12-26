@@ -11,28 +11,38 @@
 <style>
 :root{--gold:#d9b15f;--gold2:#f5d88c;--txt:#eef2f9;--mut:#93a3bf;--card:rgba(13,24,46,.84)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;font-family:system-ui,-apple-system,sans-serif;color:var(--txt);background:radial-gradient(circle at 20% 0%,rgba(217,177,95,.18),transparent 42%),linear-gradient(160deg,#050a14,#0b162c 55%,#070d19);padding:18px 14px 36px;display:flex;justify-content:center}
+body{min-height:100vh;font-family:system-ui,-apple-system,sans-serif;color:var(--txt);background:radial-gradient(circle at 20% 0%,rgba(217,177,95,.18),transparent 42%),linear-gradient(160deg,#050a14,#0b162c 55%,#070d19);padding:16px 12px 32px;display:flex;justify-content:center}
 .w{width:100%;max-width:740px}
-nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
+nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px}
 nav a{padding:6px 12px;border-radius:99px;border:1px solid rgba(217,177,95,.42);background:var(--card);color:var(--gold2);text-decoration:none;font-size:12px;font-weight:700}
 nav a.act,nav a:hover{background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d}
-header,.card{background:var(--card);border:1px solid rgba(217,177,95,.42);border-radius:18px;padding:20px;margin-bottom:14px;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+header,.card{background:var(--card);border:1px solid rgba(217,177,95,.42);border-radius:16px;padding:18px;margin-bottom:12px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
 header,.hero{text-align:center}
-.crest{display:inline-block;padding:4px 12px;border-radius:99px;border:1px solid var(--gold);color:var(--gold2);font-size:11px;letter-spacing:.12em;font-weight:700;margin-bottom:8px;background:rgba(217,177,95,.12)}
-h1{font-family:Georgia,serif;font-size:clamp(24px,5vw,34px);color:var(--gold2)}
-h2{font-family:Georgia,serif;font-size:17px;color:var(--gold2)}
-.time{display:inline-block;padding:7px 16px;border-radius:99px;background:rgba(16,185,129,.2);border:1px solid #10b981;color:#a7f3d0;font-size:14px;font-weight:700;margin-bottom:12px}
-p{color:var(--txt);font-size:15px;line-height:1.5;margin-bottom:16px}
-.soon{color:var(--gold2);font-family:Georgia,serif;font-size:20px;font-weight:700;margin:8px 0 4px}
-.btn{display:inline-block;padding:12px 22px;border-radius:11px;background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d;text-decoration:none;font-weight:800;font-size:14px;cursor:pointer}
-.lhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
-.cnt{padding:4px 11px;border-radius:99px;border:1px solid var(--gold);color:var(--gold2);font-size:12px;font-weight:700;background:rgba(217,177,95,.12)}
-.plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
-.pitem{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:10px;background:rgba(5,10,20,.62);border:1px solid rgba(255,255,255,.08);font-size:14px;font-weight:600;word-break:break-word}
-.num{color:var(--gold2);font-size:12px;min-width:22px}
-.empty{color:var(--mut);font-size:14px;text-align:center;margin:6px 0 0}
+.crest{display:inline-block;padding:4px 11px;border-radius:99px;border:1px solid var(--gold);color:var(--gold2);font-size:11px;letter-spacing:.1em;font-weight:700;margin-bottom:6px;background:rgba(217,177,95,.12)}
+h1{font-family:Georgia,serif;font-size:clamp(23px,5vw,32px);color:var(--gold2)}
+h2{font-family:Georgia,serif;font-size:16px;color:var(--gold2)}
+.time{display:inline-block;padding:6px 14px;border-radius:99px;background:rgba(16,185,129,.2);border:1px solid #10b981;color:#a7f3d0;font-size:13px;font-weight:700;margin-bottom:10px}
+p{color:var(--txt);font-size:14px;line-height:1.45;margin-bottom:12px}
+.soon{color:var(--gold2);font-family:Georgia,serif;font-size:19px;font-weight:700;margin:6px 0 0}
+.btn{display:inline-block;padding:11px 20px;border-radius:10px;background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d;text-decoration:none;font-weight:800;font-size:14px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.bdg{padding:3px 10px;border-radius:99px;border:1px solid var(--gold);color:var(--gold2);font-size:11px;font-weight:700;background:rgba(217,177,95,.12)}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.sd{padding:12px;border-radius:12px;background:rgba(5,10,20,.65);border:1px solid rgba(56,189,248,.65)}
+.sd.seth{border-color:rgba(244,63,94,.65)}
+.sn{display:flex;justify-content:space-between;font-weight:800;font-size:13px;color:#7dd3fc;margin-bottom:5px}
+.sd.seth .sn{color:#fda4af}
+.tg{font-size:13px;font-weight:700;margin-bottom:8px}
+.st{display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-top:1px solid rgba(255,255,255,.07)}
+.st span{color:var(--mut)}
+.pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:7px}
+.pi{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;background:rgba(5,10,20,.62);border:1px solid rgba(255,255,255,.08);font-size:13px;font-weight:600;word-break:break-word}
+.pi.c{border-color:rgba(217,177,95,.65);background:rgba(217,177,95,.09)}
+.nm{color:var(--gold2);font-size:12px;min-width:22px}
+.cb{padding:2px 6px;border-radius:6px;background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d;font-size:11px;font-weight:800;min-width:26px;text-align:center}
+.em{color:var(--mut);font-size:13px;text-align:center;margin:4px 0 0}
 .hide{display:none}
-footer{text-align:center;font-size:12px;color:var(--mut)}
+footer{text-align:center;font-size:11px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -50,133 +60,64 @@ footer{text-align:center;font-size:12px;color:var(--mut)}
 <h1>ARK OF OSIRIS (AoO)</h1>
 </header>
 <section class="card hero">
-<div class="time" id="matchLbl">Match Start: 12.27 Sunday • 14 UTC</div>
-<div id="openBox" class="hide">
+<div class="time" id="ml">Match Start: 12.27 Sunday • 14 UTC</div>
+<div id="ob" class="hide">
 <p>Sign up by entering your in-game player name in the official application form.</p>
-<a class="btn" id="aooBtn" target="_blank" rel="noopener">Apply for AoO</a>
+<a class="btn" id="ab" target="_blank" rel="noopener">Apply for AoO</a>
 </div>
-<div id="closedBox" class="hide">
-<p class="soon">The Aoo Plan is coming soon</p>
+<div id="cb" class="hide"><p class="soon">AoO Plan Coming Soon</p></div>
+</section>
+<section class="card">
+<div class="hd"><h2>Matchup</h2><span class="bdg">Team I • Golden</span></div>
+<div class="vs">
+<div class="sd">
+<div class="sn"><span>Iset (Our Side)</span><span>Rating: A</span></div>
+<div class="tg">[T:MD] The Mighty Ducks</div>
+<div class="st"><span>Matchmaking Rating</span><strong>1,519,114,252</strong></div>
+<div class="st"><span>Combatants</span><strong>15/30</strong></div>
+</div>
+<div class="sd seth">
+<div class="sn"><span>Seth (Opponent)</span><span>Rating: A</span></div>
+<div class="tg">[???] ??????</div>
+<div class="st"><span>Matchmaking Rating</span><strong>1,499,501,433</strong></div>
+<div class="st"><span>Combatants</span><strong>15/30</strong></div>
+</div>
 </div>
 </section>
-<section class="card hide" id="listCard">
-<div class="lhead">
-<h2>Signed-up Players</h2>
-<span class="cnt" id="cnt">0</span>
-</div>
-<div id="list"><p class="empty">Loading sign-ups...</p></div>
+<section class="card">
+<div class="hd"><h2>Registered Roster</h2><span class="bdg">13 Players • 5 Coordinators</span></div>
+<div class="pl" id="rl"></div>
+</section>
+<section class="card hide" id="lc">
+<div class="hd"><h2>Signed-up Players</h2><span class="bdg" id="cnt">0</span></div>
+<div id="list"><p class="em">Loading sign-ups...</p></div>
 </section>
 <footer>Built for Kingdom #3173 • [T:MD] The Mighty Ducks</footer>
 </main>
 <script>
-const host = ["https", "://", "docs", ".", "goo", "gle", ".", "com"].join("");
-const formId = "1FAIpQLSeFQRmAuxBBLLWcagtboelHQsB2uN1lXSuTuSQqwHobTgg7WQ";
-document.getElementById("aooBtn").href =
-  host + "/forms/d/e/" + formId + "/viewform?usp=sharing&ouid=112528351169927227638";
-
-const csvId = "2PACX-1vTof8BAvDz1uPA30ZetL57Qshlp16XPoshKTxu59pulRS0bpbgwXJZRvR8ZreQwi0okdxyxK91Hh6yZ";
-const csvUrl =
-  host + "/spreadsheets/d/e/" + csvId + "/pub?gid=1086160760&single=true&output=csv";
-
-const DAY = 86400000;
-const ANCHOR = Date.UTC(2026, 11, 21);
-const now = Date.now();
-const daysSince = Math.floor((now - ANCHOR) / DAY);
-const cycleIndex = Math.floor(daysSince / 14);
-const dayInCycle = ((daysSince % 14) + 14) % 14;
-const isRegOpen = dayInCycle >= 0 && dayInCycle <= 4;
-
-const matchCycle = dayInCycle <= 6 ? cycleIndex : cycleIndex + 1;
-const sunday = new Date(ANCHOR + (matchCycle * 14 + 6) * DAY);
-const mm = String(sunday.getUTCMonth() + 1).padStart(2, "0");
-const dd = String(sunday.getUTCDate()).padStart(2, "0");
-document.getElementById("matchLbl").textContent =
-  "Match Start: " + mm + "." + dd + " Sunday • 14 UTC";
-
-function fmtKey(ms) {
-  const d = new Date(ms);
-  return String(d.getUTCFullYear()) +
-    String(d.getUTCMonth() + 1).padStart(2, "0") +
-    String(d.getUTCDate()).padStart(2, "0");
-}
-
-function parseLine(line) {
-  const out = [];
-  let cur = "", q = false;
-  for (let i = 0; i < line.length; i++) {
-    const ch = line[i];
-    if (ch === '"') {
-      if (q && line[i + 1] === '"') { cur += '"'; i++; }
-      else { q = !q; }
-    } else if (ch === "," && !q) {
-      out.push(cur); cur = "";
-    } else {
-      cur += ch;
-    }
-  }
-  out.push(cur);
-  return out;
-}
-
-function dateKey(ts) {
-  const m = String(ts || "").match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
-  if (!m) return "";
-  return m[1] + m[2].padStart(2, "0") + m[3].padStart(2, "0");
-}
-
-async function loadSignups(fromKey, toKey) {
-  const box = document.getElementById("list");
-  const cnt = document.getElementById("cnt");
-  try {
-    const res = await fetch(csvUrl + "&t=" + Date.now());
-    const text = await res.text();
-    const lines = text.split(/\r?\n/).filter(Boolean).slice(1);
-    const names = [];
-    for (const line of lines) {
-      const cols = parseLine(line);
-      const dk = dateKey(cols[0]);
-      const name = (cols[1] || "").trim();
-      if (dk && dk >= fromKey && dk <= toKey && name) names.push(name);
-    }
-    cnt.textContent = names.length;
-    box.innerHTML = "";
-    if (!names.length) {
-      const p = document.createElement("p");
-      p.className = "empty";
-      p.textContent = "No sign-ups yet for this match.";
-      box.appendChild(p);
-      return;
-    }
-    const grid = document.createElement("div");
-    grid.className = "plist";
-    names.forEach((n, i) => {
-      const item = document.createElement("div");
-      item.className = "pitem";
-      const num = document.createElement("span");
-      num.className = "num";
-      num.textContent = (i + 1) + ".";
-      const txt = document.createElement("span");
-      txt.textContent = n;
-      item.appendChild(num);
-      item.appendChild(txt);
-      grid.appendChild(item);
-    });
-    box.appendChild(grid);
-  } catch {
-    box.innerHTML = '<p class="empty">Could not load sign-ups right now.</p>';
-  }
-}
-
-if (isRegOpen) {
-  document.getElementById("openBox").classList.remove("hide");
-  document.getElementById("listCard").classList.remove("hide");
-  const weekStart = ANCHOR + cycleIndex * 14 * DAY;
-  loadSignups(fmtKey(weekStart), fmtKey(weekStart + 4 * DAY));
-} else {
-  document.getElementById("closedBox").classList.remove("hide");
-  document.getElementById("list").innerHTML = "";
-  document.getElementById("cnt").textContent = "0";
-}
+const $=id=>document.getElementById(id),H=["https","://","docs",".","goo","gle",".","com"].join("");
+$("ab").href=H+"/forms/d/e/1FAIpQLSeFQRmAuxBBLLWcagtboelHQsB2uN1lXSuTuSQqwHobTgg7WQ/viewform?usp=sharing&ouid=112528351169927227638";
+const CSV=H+"/spreadsheets/d/e/2PACX-1vTof8BAvDz1uPA30ZetL57Qshlp16XPoshKTxu59pulRS0bpbgwXJZRvR8ZreQwi0okdxyxK91Hh6yZ/pub?gid=1086160760&single=true&output=csv";
+const R=[["C1","Stripperplate"],["C2","Jenciᴴᵘⁿ"],["C3","Sarkcsillag"],["C4","亗 Hunter シ"],["C5","Juveᴴᵘⁿ"],["6.","Peche JP"],["7.","ᴹᴰHappyCat"],["8.","kittiᴴᵘⁿ"],["9.","Troy 991"],["10.","Cat meows"],["11.","Zinc 68"],["12.","ᴹᴰKecsuhun"],["13.","Bari ᴴᵘⁿ"]];
+R.forEach(([b,n])=>{const d=document.createElement("div"),c=b[0]==="C";d.className=c?"pi c":"pi";d.innerHTML='<span class="'+(c?"cb":"nm")+'">'+b+"</span>";const s=document.createElement("span");s.textContent=n;d.appendChild(s);$("rl").appendChild(d);});
+const DAY=864e5,A=Date.UTC(2026,11,21),ds=Math.floor((Date.now()-A)/DAY),ci=Math.floor(ds/14),di=((ds%14)+14)%14;
+const sun=new Date(A+((di<=6?ci:ci+1)*14+6)*DAY),p=v=>String(v).padStart(2,"0");
+$("ml").textContent="Match Start: "+p(sun.getUTCMonth()+1)+"."+p(sun.getUTCDate())+" Sunday • 14 UTC";
+const fk=ms=>{const d=new Date(ms);return d.getUTCFullYear()+p(d.getUTCMonth()+1)+p(d.getUTCDate());};
+const dk=t=>{const m=String(t||"").match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);return m?m[1]+p(m[2])+p(m[3]):"";};
+const pl=l=>{const o=[];let c="",q=0;for(let i=0;i<l.length;i++){const h=l[i];if(h==='"'){if(q&&l[i+1]==='"'){c+='"';i++;}else q=!q;}else if(h===","&&!q){o.push(c);c="";}else c+=h;}o.push(c);return o;};
+if(di>=0&&di<=4){
+$("ob").classList.remove("hide");$("lc").classList.remove("hide");
+const ws=A+ci*14*DAY,f=fk(ws),t=fk(ws+4*DAY);
+fetch(CSV+"&t="+Date.now()).then(r=>r.text()).then(tx=>{
+const ns=tx.split(/\r?\n/).filter(Boolean).slice(1).map(pl).filter(c=>{const k=dk(c[0]);return k&&k>=f&&k<=t&&(c[1]||"").trim();}).map(c=>c[1].trim());
+$("cnt").textContent=ns.length;$("list").innerHTML="";
+if(!ns.length){$("list").innerHTML='<p class="em">No sign-ups yet for this match.</p>';return;}
+const g=document.createElement("div");g.className="pl";
+ns.forEach((n,i)=>{const d=document.createElement("div");d.className="pi";d.innerHTML='<span class="nm">'+(i+1)+".</span>";const s=document.createElement("span");s.textContent=n;d.appendChild(s);g.appendChild(d);});
+$("list").appendChild(g);
+}).catch(()=>{$("list").innerHTML='<p class="em">Could not load sign-ups right now.</p>';});
+}else{$("cb").classList.remove("hide");}
 </script>
 </body>
 </html>
