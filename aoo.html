@@ -23,6 +23,7 @@ h1{font-family:Georgia,serif;font-size:clamp(24px,5vw,34px);color:var(--gold2)}
 h2{font-family:Georgia,serif;font-size:17px;color:var(--gold2)}
 .time{display:inline-block;padding:7px 16px;border-radius:99px;background:rgba(16,185,129,.2);border:1px solid #10b981;color:#a7f3d0;font-size:14px;font-weight:700;margin-bottom:12px}
 p{color:var(--txt);font-size:15px;line-height:1.5;margin-bottom:16px}
+.soon{color:var(--gold2);font-family:Georgia,serif;font-size:20px;font-weight:700;margin:8px 0 4px}
 .btn{display:inline-block;padding:12px 22px;border-radius:11px;background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d;text-decoration:none;font-weight:800;font-size:14px;cursor:pointer}
 .lhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
 .cnt{padding:4px 11px;border-radius:99px;border:1px solid var(--gold);color:var(--gold2);font-size:12px;font-weight:700;background:rgba(217,177,95,.12)}
@@ -30,6 +31,7 @@ p{color:var(--txt);font-size:15px;line-height:1.5;margin-bottom:16px}
 .pitem{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:10px;background:rgba(5,10,20,.62);border:1px solid rgba(255,255,255,.08);font-size:14px;font-weight:600;word-break:break-word}
 .num{color:var(--gold2);font-size:12px;min-width:22px}
 .empty{color:var(--mut);font-size:14px;text-align:center;margin:6px 0 0}
+.hide{display:none}
 footer{text-align:center;font-size:12px;color:var(--mut)}
 </style>
 </head>
@@ -48,11 +50,16 @@ footer{text-align:center;font-size:12px;color:var(--mut)}
 <h1>ARK OF OSIRIS (AoO)</h1>
 </header>
 <section class="card hero">
-<div class="time">Match Start: 12.27 Sunday • 14 UTC</div>
+<div class="time" id="matchLbl">Match Start: 12.27 Sunday • 14 UTC</div>
+<div id="openBox" class="hide">
 <p>Sign up by entering your in-game player name in the official application form.</p>
 <a class="btn" id="aooBtn" target="_blank" rel="noopener">Apply for AoO</a>
+</div>
+<div id="closedBox" class="hide">
+<p class="soon">Aoo terv hamarosan</p>
+</div>
 </section>
-<section class="card">
+<section class="card hide" id="listCard">
 <div class="lhead">
 <h2>Signed-up Players</h2>
 <span class="cnt" id="cnt">0</span>
@@ -70,7 +77,28 @@ document.getElementById("aooBtn").href =
 const csvId = "2PACX-1vTof8BAvDz1uPA30ZetL57Qshlp16XPoshKTxu59pulRS0bpbgwXJZRvR8ZreQwi0okdxyxK91Hh6yZ";
 const csvUrl =
   host + "/spreadsheets/d/e/" + csvId + "/pub?gid=1086160760&single=true&output=csv";
-const SINCE = "20261221";
+
+const DAY = 86400000;
+const ANCHOR = Date.UTC(2026, 11, 21);
+const now = Date.now();
+const daysSince = Math.floor((now - ANCHOR) / DAY);
+const cycleIndex = Math.floor(daysSince / 14);
+const dayInCycle = ((daysSince % 14) + 14) % 14;
+const isRegOpen = dayInCycle >= 0 && dayInCycle <= 4;
+
+const matchCycle = dayInCycle <= 6 ? cycleIndex : cycleIndex + 1;
+const sunday = new Date(ANCHOR + (matchCycle * 14 + 6) * DAY);
+const mm = String(sunday.getUTCMonth() + 1).padStart(2, "0");
+const dd = String(sunday.getUTCDate()).padStart(2, "0");
+document.getElementById("matchLbl").textContent =
+  "Match Start: " + mm + "." + dd + " Sunday • 14 UTC";
+
+function fmtKey(ms) {
+  const d = new Date(ms);
+  return String(d.getUTCFullYear()) +
+    String(d.getUTCMonth() + 1).padStart(2, "0") +
+    String(d.getUTCDate()).padStart(2, "0");
+}
 
 function parseLine(line) {
   const out = [];
@@ -96,7 +124,7 @@ function dateKey(ts) {
   return m[1] + m[2].padStart(2, "0") + m[3].padStart(2, "0");
 }
 
-async function loadSignups() {
+async function loadSignups(fromKey, toKey) {
   const box = document.getElementById("list");
   const cnt = document.getElementById("cnt");
   try {
@@ -108,7 +136,7 @@ async function loadSignups() {
       const cols = parseLine(line);
       const dk = dateKey(cols[0]);
       const name = (cols[1] || "").trim();
-      if (dk && dk >= SINCE && name) names.push(name);
+      if (dk && dk >= fromKey && dk <= toKey && name) names.push(name);
     }
     cnt.textContent = names.length;
     box.innerHTML = "";
@@ -139,7 +167,16 @@ async function loadSignups() {
   }
 }
 
-loadSignups();
+if (isRegOpen) {
+  document.getElementById("openBox").classList.remove("hide");
+  document.getElementById("listCard").classList.remove("hide");
+  const weekStart = ANCHOR + cycleIndex * 14 * DAY;
+  loadSignups(fmtKey(weekStart), fmtKey(weekStart + 4 * DAY));
+} else {
+  document.getElementById("closedBox").classList.remove("hide");
+  document.getElementById("list").innerHTML = "";
+  document.getElementById("cnt").textContent = "0";
+}
 </script>
 </body>
 </html>
