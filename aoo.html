@@ -3,125 +3,80 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kingdom #3173 — AoO Plan</title>
+<title>KD #3173 — AoO Plan</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon.png">
 <meta name="theme-color" content="#070d19">
 <style>
-:root{--g:#d9b15f;--g2:#f5d88c;--t:#eef2f9;--m:#93a3bf;--c:rgba(13,24,46,.85)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;font:13px/1.4 system-ui,sans-serif;color:var(--t);background:linear-gradient(160deg,#050a14,#0b162c 55%,#070d19);padding:12px 11px 28px;display:flex;justify-content:center}
+body{min-height:100vh;font:13px/1.4 system-ui,sans-serif;color:#eef2f9;background:linear-gradient(160deg,#050a14,#0b162c 55%,#070d19);padding:12px 11px 28px;display:flex;justify-content:center}
 .w{width:100%;max-width:740px}
-nav,.tb{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:9px}
-nav a,.tb button{padding:6px 11px;border-radius:99px;border:1px solid #d9b15f66;background:var(--c);color:var(--g2);text-decoration:none;font:700 12px system-ui;cursor:pointer}
+nav,.tb,.sg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:9px}
+.sg{justify-content:flex-start;margin:7px 0 0}
+nav a,.tb button,.sg button{padding:6px 11px;border-radius:99px;border:1px solid #d9b15f66;background:#0d182ed9;color:#f5d88c;text-decoration:none;font:700 12px system-ui;cursor:pointer}
 nav a.act,.tb button.act{background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d}
-.cd{background:var(--c);border:1px solid #d9b15f66;border-radius:13px;padding:12px;margin-bottom:9px}
-.sum{border-color:var(--g2);background:rgba(217,177,95,.12)}
-h1{font:700 20px Georgia,serif;color:var(--g2);text-align:center}
-h2{font:700 14px Georgia,serif;color:var(--g2)}
-h3{font:700 11px system-ui;color:var(--g2);text-transform:uppercase;margin:7px 0 4px}
-.sub{text-align:center;color:#a7f3d0;font-size:12px;font-weight:700;margin-top:2px}
+.tb [data-t=as]{border-color:#38bdf899;color:#7dd3fc}
+.tb [data-t=bs]{border-color:#a78bfa99;color:#ddd6fe}
+.tb [data-t=as].act{background:#0284c7;color:#fff}
+.tb [data-t=bs].act{background:#7c3aed;color:#fff}
+.cd{background:#0d182ed9;border:1px solid #d9b15f66;border-radius:13px;padding:12px;margin-bottom:9px}
+.sa{border-color:#38bdf8aa}.sb{border-color:#a78bfaaa}.sum{border-color:#f5d88c;background:#d9b15f1f}
+h1{font:700 20px Georgia,serif;color:#f5d88c;text-align:center}
+h2{font:700 14px Georgia,serif;color:#f5d88c}
+h3{font:700 11px system-ui;color:#f5d88c;text-transform:uppercase;margin:6px 0 4px}
+.sub{text-align:center;color:#a7f3d0;font:700 12px system-ui;margin-top:2px}
 .hd,.rw{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .hd{margin-bottom:6px}
-.bg{padding:2px 8px;border-radius:99px;border:1px solid var(--g);color:var(--g2);font:700 11px system-ui}
+.bg{padding:2px 8px;border-radius:99px;border:1px solid #d9b15f;color:#f5d88c;font:700 11px system-ui}
 .gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
-.bx{padding:9px;border-radius:10px;background:#050a14a6;border:1px solid #10b98199}
-.bx.r{border-color:#f43f5e99}
+.bx{padding:9px;border-radius:10px;background:#050a14a6;border:1px solid #38bdf899}
+.bx.sb{border-color:#a78bfa99}.bx.sh{border-color:#facc15aa;background:#facc150f}
+.bx.al{border-color:#fb923caa;background:#fb923c0f}.bx.ob{border-color:#10b981aa;background:#10b9810f}
 .sq{width:100%;padding:9px 11px;border-radius:9px;border:1px solid #d9b15f66;background:#050a14d0;color:#fff;font-size:14px}
-.rw{padding:6px 8px;border-radius:7px;background:#ffffff0d;border:1px solid #ffffff12;margin-bottom:4px}
-.rw small{color:var(--m);text-align:right}
-.rw.hl{border-color:var(--g2);background:#d9b15f40;font-weight:800}
+.rw{padding:6px 8px;border-radius:7px;background:#ffffff0d;border:1px solid #ffffff12;border-left:3px solid #ffffff22;margin-bottom:4px}
+.rw.sa{border-left-color:#38bdf8}.rw.sb{border-left-color:#a78bfa}
+.rw.sh{border-left-color:#facc15;background:#facc1514}.rw.al{border-left-color:#fb923c;background:#fb923c14}.rw.ob{border-left-color:#10b981;background:#10b98114}
+.rw small{color:#93a3bf;text-align:right}.rw.hl{border-color:#f5d88c;background:#d9b15f40;font-weight:800}
 .nt{padding:7px 9px;border-radius:8px;background:#d9b15f1a;border:1px solid #d9b15f55;font-size:12px;margin-bottom:7px}
 .ck{display:flex;gap:7px;padding:6px 8px;border-radius:7px;background:#ffffff0d;margin-bottom:4px}
 .hide{display:none}
-footer{text-align:center;font-size:11px;color:var(--m)}
+footer{text-align:center;font-size:11px;color:#93a3bf}
 </style>
 </head>
 <body>
 <main class="w">
-<nav>
-<a href="index.html">Home</a><a href="kvk.html">KvK</a><a href="dkp.html">DKP</a>
-<a href="mge.html">MGE</a><a class="act" href="aoo.html">AoO</a><a href="calendar.html">Calendar</a>
-</nav>
-<section class="cd">
-<h1>ARK OF OSIRIS PLAN</h1>
-<div class="sub">12.27 Sunday • 14 UTC • [T:MD] The Mighty Ducks</div>
-</section>
-<section class="cd"><input class="sq" id="q" placeholder="Type your name for full task summary (e.g. Bari, Kitti)..."></section>
+<nav><a href="index.html">Home</a><a href="kvk.html">KvK</a><a href="dkp.html">DKP</a><a href="mge.html">MGE</a><a class="act" href="aoo.html">AoO</a><a href="calendar.html">Calendar</a></nav>
+<section class="cd"><h1>ARK OF OSIRIS PLAN</h1><div class="sub">12.27 Sunday • 14 UTC • [T:MD] The Mighty Ducks</div></section>
+<section class="cd"><input class="sq" id="q" placeholder="Type your name (e.g. J)..." autocomplete="off"><div class="sg hide" id="sg"></div></section>
 <section class="cd sum hide" id="sm"></section>
-<div class="tb" id="tb">
-<button class="act" data-t="ro">Roster</button>
-<button data-t="tp">Teleport</button>
-<button data-t="as">A Site</button>
-<button data-t="bs">B Site</button>
-<button data-t="op">Open</button>
-<button data-t="ti">Tips</button>
-</div>
+<div class="tb" id="tb"><button class="act" data-t="ro">Roster</button><button data-t="tp">Teleport</button><button data-t="st">Start</button><button data-t="as">A Site</button><button data-t="bs">B Site</button><button data-t="op">Open</button><button data-t="ti">Tips</button></div>
 <section class="cd" id="pl"></section>
 <footer>Built for Kingdom #3173 • [T:MD] The Mighty Ducks</footer>
 </main>
 <script>
 const $=i=>document.getElementById(i);
-const ALL=[
-["Roster","Stripperplate","B open"],["Roster","Jenci","B garrison/rally/open"],
-["Roster","Sarkcsillag","B garrison/Filling"],["Roster","Hunter","A garrison/rally/open"],
-["Roster","Juvehun","A garrison/filling"],["Roster","Peche JP","A open"],
-["Roster","Happy Cat","B open"],["Roster","Kitti","B garrison/filling"],
-["Roster","Troy 991","B filling"],["Roster","Cat meows","B rally/filling"],
-["Roster","Zinc 68","A open"],["Roster","Bari","A garrison/filling"],
-["Roster","Kecsuhun","A rally/filling"],
-["Teleport","Hunter","Wave 1 (52:30) • A Obelisk"],["Teleport","Juvehun","Wave 1 (52:30) • A Obelisk"],
-["Teleport","Peche JP","Wave 1 (52:30) • A Obelisk"],["Teleport","Zinc 68","Wave 1 (52:30) • A Obelisk"],
-["Teleport","Bari","Wave 1 (52:30) • A Obelisk"],["Teleport","Kecsuhun","Wave 1 (52:30) • A Obelisk"],
-["Teleport","Stripperplate","Wave 1 (52:30) • B Obelisk"],["Teleport","Jenci","Wave 1 (52:30) • B Obelisk"],
-["Teleport","Sarkcsillag","Wave 1 (52:30) • B Obelisk"],["Teleport","Happy Cat","Wave 1 (52:30) • B Obelisk"],
-["Teleport","Kitti","Wave 1 (52:30) • B Obelisk"],["Teleport","Troy 991","Wave 1 (52:30) • B Obelisk"],
-["Teleport","Cat meows","Wave 1 (52:30) • B Obelisk"],
-["Start","Stripperplate","Quick Obelisk Capture (t1) • A"],["Start","Jenci","Quick Obelisk Capture (t1) • B"],
-["Start","Hunter","Defense rally • A"],["Start","Sarkcsillag","Defense rally • B"],
-["Start","Kecsuhun","Enemy obelisk rally • A"],["Start","Cat meows","Enemy obelisk rally • B"],
-["A Def","Bari","Shrine of war (1M Archer) • Garrison"],["A Def","Juvehun","Shrine of war (1M Archer) • Filling"],
-["A Def","Kecsuhun","Shrine of war (1M Archer) • Filling"],["A Def","Juvehun","Sky Altar (1.5M Inf) • Garrison"],
-["A Def","Bari","Sky Altar (1.5M Inf) • Filling"],["A Def","Kecsuhun","Sky Altar (1.5M Inf) • Filling"],
-["A Def","Zinc 68","Sky Altar (1.5M Inf) • Filling"],["A Def","Hunter","Obelisk (1.5M Inf) • Garrison"],
-["A Atk","Kecsuhun","Shrine of Life (1M Cav) • Rally"],["A Atk","Bari","Shrine of Life (1M Cav) • Filling"],
-["A Atk","Juvehun","Shrine of Life (1M Cav) • Filling"],["A Atk","Hunter","Desert Altar (1.5M Cav) • Rally"],
-["A Atk","Juvehun","Desert Altar (1.5M Cav) • Filling"],["A Atk","Bari","Desert Altar (1.5M Cav) • Filling"],
-["A Atk","Kecsuhun","Desert Altar (1.5M Cav) • Filling"],["A Atk","Peche JP","Desert Altar (1.5M Cav) • Filling"],
-["B Def","Sarkcsillag","Shrine of Life (1M Archer) • Garrison"],["B Def","Kitti","Shrine of Life (1M Archer) • Filling"],
-["B Def","Cat meows","Shrine of Life (1M Archer) • Filling"],["B Def","Kitti","Desert Altar (1.5M Inf) • Garrison"],
-["B Def","Sarkcsillag","Desert Altar (1.5M Inf) • Filling"],["B Def","Jenci","Desert Altar (1.5M Inf) • Filling"],
-["B Def","Cat meows","Desert Altar (1.5M Inf) • Filling"],["B Def","Troy 991","Desert Altar (1.5M Inf) • Filling"],
-["B Def","Jenci","Obelisk (1.5M Inf) • Garrison"],
-["B Atk","Jenci","Shrine of war (1M Cav) • Rally"],["B Atk","Kitti","Shrine of war (1M Cav) • Filling"],
-["B Atk","Sarkcsillag","Shrine of war (1M Cav) • Filling"],["B Atk","Cat meows","Shrine of war (1M Cav) • Filling"],
-["B Atk","Cat meows","Sky Altar (1.5M Cav) • Rally"],["B Atk","Kitti","Sky Altar (1.5M Cav) • Filling"],
-["B Atk","Sarkcsillag","Sky Altar (1.5M Cav) • Filling"],["B Atk","Troy 991","Sky Altar (1.5M Cav) • Filling"],
-["Open","Hunter","A1 Open Team"],["Open","Zinc 68","A1 Open Team"],["Open","Peche JP","A1 Open Team"],
-["Open","Stripperplate","B1 Open Team"],["Open","Happy Cat","B1 Open Team"],["Open","Jenci","B1 Open Team"],
-["Other","Troy 991","Monitor & recapture outposts on your side"]
-];
+const N=["Stripperplate","Jenci","Sarkcsillag","Hunter","Juvehun","Peche JP","Happy Cat","Kitti","Troy 991","Cat meows","Zinc 68","Bari","Kecsuhun"];
+const RL=["B open","B garrison/rally/open","B garrison/Filling","A garrison/rally/open","A garrison/filling","A open","B open","B garrison/filling","B filling","B rally/filling","A open","A garrison/filling","A rally/filling"];
+const ALL=N.map((n,i)=>["Roster",n,RL[i]]);
+[["Teleport","Wave 1 (52:30) • A Obelisk",[3,4,5,10,11,12]],["Teleport","Wave 1 (52:30) • B Obelisk",[0,1,2,6,7,8,9]],["Start","Quick Obelisk Capture (t1) • A",[0]],["Start","Quick Obelisk Capture (t1) • B",[1]],["Start","Defense rally • A",[3]],["Start","Defense rally • B",[2]],["Start","Enemy obelisk rally • A",[12]],["Start","Enemy obelisk rally • B",[9]],["A Def","Shrine of war (1M Archer) • Garrison",[11]],["A Def","Shrine of war (1M Archer) • Filling",[4,12]],["A Def","Sky Altar (1.5M Inf) • Garrison",[4]],["A Def","Sky Altar (1.5M Inf) • Filling",[11,12,10]],["A Def","Obelisk (1.5M Inf) • Garrison",[3]],["A Atk","Shrine of Life (1M Cav) • Rally",[12]],["A Atk","Shrine of Life (1M Cav) • Filling",[11,4]],["A Atk","Desert Altar (1.5M Cav) • Rally",[3]],["A Atk","Desert Altar (1.5M Cav) • Filling",[4,11,12,5]],["B Def","Shrine of Life (1M Archer) • Garrison",[2]],["B Def","Shrine of Life (1M Archer) • Filling",[7,9]],["B Def","Desert Altar (1.5M Inf) • Garrison",[7]],["B Def","Desert Altar (1.5M Inf) • Filling",[2,1,9,8]],["B Def","Obelisk (1.5M Inf) • Garrison",[1]],["B Atk","Shrine of war (1M Cav) • Rally",[1]],["B Atk","Shrine of war (1M Cav) • Filling",[7,2,9]],["B Atk","Sky Altar (1.5M Cav) • Rally",[9]],["B Atk","Sky Altar (1.5M Cav) • Filling",[7,2,8]],["Open","A1 Open Team",[3,10,5]],["Open","B1 Open Team",[0,6,1]],["Other","Monitor & recapture outposts on your side",[8]]].forEach(([k,d,a])=>a.forEach(p=>ALL.push([k,N[p],d])));
 let tab="ro",q="";
-const rw=(a,b="")=>'<div class="rw'+(q&&(a+" "+b).toLowerCase().includes(q)?" hl":"")+'"><span>'+a+"</span><small>"+b+"</small></div>";
-const sec=(c,t,k)=>'<div class="bx '+c+'"><h3>'+t+"</h3>"+ALL.filter(x=>x[0]===k).map(x=>rw(x[1],x[2])).join("")+"</div>";
+const tc=s=>/shrine/i.test(s)?" sh":/altar/i.test(s)?" al":/obelisk/i.test(s)?" ob":/(^|[• ])A( |$)/.test(s)?" sa":/(^|[• ])B( |$)/.test(s)?" sb":"";
+const rw=(a,b="",c="")=>`<div class="rw${c||tc(a+" "+b)}${q&&(a+" "+b).toLowerCase().includes(q)?" hl":""}"><span>${a}</span><small>${b}</small></div>`;
+const bld=k=>{const g={};ALL.filter(x=>x[0]===k).forEach(x=>{const p=x[2].split(" • ");(g[p[0]]=g[p[0]]||[]).push([x[1],p[1]||""]);});return Object.entries(g).map(([t,a])=>`<div class="bx${tc(t)}"><h3>${t}</h3>${a.map(x=>rw(x[0],x[1],tc(t))).join("")}</div>`).join("");};
 const NT="Fill rallies on your side, then march to your obelisk. Use 25%+ capacity boost (50% best). PAY ATTENTION TO MARKERS!";
 function dr(){
-const sm=$("sm");
-if(q){
-const hits=ALL.filter(x=>x[1].toLowerCase().includes(q));
-sm.classList.remove("hide");
-sm.innerHTML='<div class="hd"><h2>Task Summary</h2><span class="bg">'+hits.length+' items</span></div>'+
-(hits.length?hits.map(x=>'<div class="rw"><span><strong>'+x[0]+":</strong> "+x[2]+"</span><small>"+x[1]+"</small></div>").join(""):"No matching player.");
-}else{sm.classList.add("hide");}
-const e=$("pl");
-if(tab==="ro")e.innerHTML='<div class="hd"><h2>Ark Roster</h2><span class="bg">13 Players</span></div>'+ALL.filter(x=>x[0]==="Roster").map((x,i)=>rw((i+1)+". "+x[1],x[2])).join("");
-else if(tab==="tp")e.innerHTML='<div class="nt">1. Koordinators (green): 0–2s • 2. Starting task (red): 2–4s • Others (blue).</div>'+sec("","Teleport Wave 1 (52:30)","Teleport")+sec("r","Tasks at the Start","Start");
-else if(tab==="as")e.innerHTML='<div class="nt">'+NT+'</div><div class="gr">'+sec("","A Site • Defending","A Def")+sec("r","A Site • Attacking","A Atk")+"</div>";
-else if(tab==="bs")e.innerHTML='<div class="nt">'+NT+'</div><div class="gr">'+sec("","B Site • Defending","B Def")+sec("r","B Site • Attacking","B Atk")+"</div>";
-else if(tab==="op")e.innerHTML='<div class="nt">Move to center 4 min before ark arrives! At start, A1 and B1 form a ball near Desert Altar.</div>'+sec("","Open Teams","Open")+sec("r","Other Tasks","Other");
-else e.innerHTML="<h3>Before Match</h3>"+["1. No units in hospital","2. All units at home","3. Proper equipment & armaments","4. Buffs + Capacity boost ON","5. No War Frenzy!","6. Join Discord voice"].map(s=>'<label class="ck"><input type="checkbox">'+s+"</label>").join("")+"<h3>During Match</h3>"+rw("1. Always pay attention to markers!")+rw("2. Use all 5 marches (farm if low).")+rw("3. Team victory comes first!");
+const sg=$("sg"),sm=$("sm");
+if(q){const ms=N.filter(n=>n.toLowerCase().includes(q)&&n.toLowerCase()!==q);sg.classList.toggle("hide",!ms.length);sg.innerHTML=ms.map(n=>`<button type="button" data-n="${n}">${n}</button>`).join("");sg.querySelectorAll("button").forEach(b=>b.onclick=()=>{$("q").value=b.dataset.n;q=b.dataset.n.toLowerCase();dr();});const hits=ALL.filter(x=>x[1].toLowerCase().includes(q));sm.classList.remove("hide");sm.innerHTML=`<div class="hd"><h2>Task Summary</h2><span class="bg">${hits.length} items</span></div>`+(hits.length?hits.map(x=>rw(`<strong>${x[0]}:</strong> ${x[2]}`,x[1])).join(""):"No matching player.");}else{sg.classList.add("hide");sm.classList.add("hide");}
+const e=$("pl");e.className="cd"+(tab==="as"?" sa":tab==="bs"?" sb":"");
+if(tab==="ro")e.innerHTML=`<div class="hd"><h2>Ark Roster</h2><span class="bg">13 Players</span></div>`+N.map((n,i)=>rw(`${i+1}. ${n}`,RL[i])).join("");
+else if(tab==="tp")e.innerHTML=`<div class="nt">1. Koordinators (green): 0–2s • 2. Starting task (red): 2–4s • Others (blue).</div><div class="gr"><div class="bx"><h3>A Site • Wave 1 (52:30)</h3>${ALL.filter(x=>x[0]==="Teleport"&&x[2].includes("• A")).map(x=>rw(x[1],"52:30"," sa")).join("")}</div><div class="bx sb"><h3>B Site • Wave 1 (52:30)</h3>${ALL.filter(x=>x[0]==="Teleport"&&x[2].includes("• B")).map(x=>rw(x[1],"52:30"," sb")).join("")}</div></div>`;
+else if(tab==="st")e.innerHTML=`<div class="hd"><h2>Tasks at the Start</h2><span class="bg">A: Blue • B: Purple</span></div>`+ALL.filter(x=>x[0]==="Start").map(x=>rw(x[2],x[1])).join("");
+else if(tab==="as")e.innerHTML=`<div class="nt">${NT}</div><h3>A Site • Defending</h3><div class="gr">${bld("A Def")}</div><h3>A Site • Attacking</h3><div class="gr">${bld("A Atk")}</div>`;
+else if(tab==="bs")e.innerHTML=`<div class="nt">${NT}</div><h3>B Site • Defending</h3><div class="gr">${bld("B Def")}</div><h3>B Site • Attacking</h3><div class="gr">${bld("B Atk")}</div>`;
+else if(tab==="op")e.innerHTML=`<div class="nt">Move to center 4 min before ark arrives! At start, A1 and B1 form a ball near Desert Altar.</div><div class="gr"><div class="bx"><h3>A1 Open Team</h3>${ALL.filter(x=>x[0]==="Open"&&x[2][0]==="A").map(x=>rw(x[1],"A1"," sa")).join("")}</div><div class="bx sb"><h3>B1 Open Team</h3>${ALL.filter(x=>x[0]==="Open"&&x[2][0]==="B").map(x=>rw(x[1],"B1"," sb")).join("")}</div></div><h3>Other Tasks</h3>`+ALL.filter(x=>x[0]==="Other").map(x=>rw(x[1],x[2])).join("");
+else e.innerHTML=`<h3>Before Match</h3>${["1. No units in hospital","2. All units at home","3. Proper equipment & armaments","4. Buffs + Capacity boost ON","5. No War Frenzy!","6. Join Discord voice"].map(s=>`<label class="ck"><input type="checkbox">${s}</label>`).join("")}<h3>During Match</h3>${rw("1. Always pay attention to markers!")}${rw("2. Use all 5 marches (farm if low).")}${rw("3. Team victory comes first!")}`;
 }
-document.querySelectorAll("#tb button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#tb button").forEach(x=>x.classList.remove("act"));b.classList.add("act");tab=b.dataset.t;dr();});
+$("tb").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#tb button").forEach(x=>x.classList.remove("act"));b.classList.add("act");tab=b.dataset.t;dr();};
 $("q").oninput=e=>{q=e.target.value.trim().toLowerCase();dr();};
 dr();
 </script>
