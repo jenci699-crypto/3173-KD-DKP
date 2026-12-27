@@ -3,121 +3,127 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kingdom #3173 — AoO</title>
+<title>Kingdom #3173 — AoO Plan</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
 <meta name="theme-color" content="#070d19">
 <style>
-:root{--gold:#d9b15f;--gold2:#f5d88c;--txt:#eef2f9;--mut:#93a3bf;--card:rgba(13,24,46,.84)}
+:root{--g:#d9b15f;--g2:#f5d88c;--t:#eef2f9;--m:#93a3bf;--c:rgba(13,24,46,.85)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;font-family:system-ui,-apple-system,sans-serif;color:var(--txt);background:radial-gradient(circle at 20% 0%,rgba(217,177,95,.18),transparent 42%),linear-gradient(160deg,#050a14,#0b162c 55%,#070d19);padding:16px 12px 32px;display:flex;justify-content:center}
+body{min-height:100vh;font:13px/1.4 system-ui,sans-serif;color:var(--t);background:linear-gradient(160deg,#050a14,#0b162c 55%,#070d19);padding:12px 11px 28px;display:flex;justify-content:center}
 .w{width:100%;max-width:740px}
-nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px}
-nav a{padding:6px 12px;border-radius:99px;border:1px solid rgba(217,177,95,.42);background:var(--card);color:var(--gold2);text-decoration:none;font-size:12px;font-weight:700}
-nav a.act,nav a:hover{background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d}
-header,.card{background:var(--card);border:1px solid rgba(217,177,95,.42);border-radius:16px;padding:18px;margin-bottom:12px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
-header,.hero{text-align:center}
-.crest{display:inline-block;padding:4px 11px;border-radius:99px;border:1px solid var(--gold);color:var(--gold2);font-size:11px;letter-spacing:.1em;font-weight:700;margin-bottom:6px;background:rgba(217,177,95,.12)}
-h1{font-family:Georgia,serif;font-size:clamp(23px,5vw,32px);color:var(--gold2)}
-h2{font-family:Georgia,serif;font-size:16px;color:var(--gold2)}
-.time{display:inline-block;padding:6px 14px;border-radius:99px;background:rgba(16,185,129,.2);border:1px solid #10b981;color:#a7f3d0;font-size:13px;font-weight:700;margin-bottom:10px}
-p{color:var(--txt);font-size:14px;line-height:1.45;margin-bottom:12px}
-.soon{color:var(--gold2);font-family:Georgia,serif;font-size:19px;font-weight:700;margin:6px 0 0}
-.btn{display:inline-block;padding:11px 20px;border-radius:10px;background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d;text-decoration:none;font-weight:800;font-size:14px}
-.hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-.bdg{padding:3px 10px;border-radius:99px;border:1px solid var(--gold);color:var(--gold2);font-size:11px;font-weight:700;background:rgba(217,177,95,.12)}
-.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
-.sd{padding:12px;border-radius:12px;background:rgba(5,10,20,.65);border:1px solid rgba(56,189,248,.65)}
-.sd.seth{border-color:rgba(244,63,94,.65)}
-.sn{display:flex;justify-content:space-between;font-weight:800;font-size:13px;color:#7dd3fc;margin-bottom:5px}
-.sd.seth .sn{color:#fda4af}
-.tg{font-size:13px;font-weight:700;margin-bottom:8px}
-.st{display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-top:1px solid rgba(255,255,255,.07)}
-.st span{color:var(--mut)}
-.pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:7px}
-.pi{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;background:rgba(5,10,20,.62);border:1px solid rgba(255,255,255,.08);font-size:13px;font-weight:600;word-break:break-word}
-.pi.c{border-color:rgba(217,177,95,.65);background:rgba(217,177,95,.09)}
-.nm{color:var(--gold2);font-size:12px;min-width:22px}
-.cb{padding:2px 6px;border-radius:6px;background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d;font-size:11px;font-weight:800;min-width:26px;text-align:center}
-.em{color:var(--mut);font-size:13px;text-align:center;margin:4px 0 0}
+nav,.tb{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:9px}
+nav a,.tb button{padding:6px 11px;border-radius:99px;border:1px solid #d9b15f66;background:var(--c);color:var(--g2);text-decoration:none;font:700 12px system-ui;cursor:pointer}
+nav a.act,.tb button.act{background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d}
+.cd{background:var(--c);border:1px solid #d9b15f66;border-radius:13px;padding:12px;margin-bottom:9px}
+.sum{border-color:var(--g2);background:rgba(217,177,95,.12)}
+h1{font:700 20px Georgia,serif;color:var(--g2);text-align:center}
+h2{font:700 14px Georgia,serif;color:var(--g2)}
+h3{font:700 11px system-ui;color:var(--g2);text-transform:uppercase;margin:7px 0 4px}
+.sub{text-align:center;color:#a7f3d0;font-size:12px;font-weight:700;margin-top:2px}
+.hd,.rw{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hd{margin-bottom:6px}
+.bg{padding:2px 8px;border-radius:99px;border:1px solid var(--g);color:var(--g2);font:700 11px system-ui}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.bx{padding:9px;border-radius:10px;background:#050a14a6;border:1px solid #10b98199}
+.bx.r{border-color:#f43f5e99}
+.sq{width:100%;padding:9px 11px;border-radius:9px;border:1px solid #d9b15f66;background:#050a14d0;color:#fff;font-size:14px}
+.rw{padding:6px 8px;border-radius:7px;background:#ffffff0d;border:1px solid #ffffff12;margin-bottom:4px}
+.rw small{color:var(--m);text-align:right}
+.rw.hl{border-color:var(--g2);background:#d9b15f40;font-weight:800}
+.nt{padding:7px 9px;border-radius:8px;background:#d9b15f1a;border:1px solid #d9b15f55;font-size:12px;margin-bottom:7px}
+.ck{display:flex;gap:7px;padding:6px 8px;border-radius:7px;background:#ffffff0d;margin-bottom:4px}
 .hide{display:none}
-footer{text-align:center;font-size:11px;color:var(--mut)}
+footer{text-align:center;font-size:11px;color:var(--m)}
 </style>
 </head>
 <body>
 <main class="w">
 <nav>
-<a href="index.html">Home</a>
-<a href="kvk.html">KvK</a>
-<a href="dkp.html">DKP</a>
-<a href="mge.html">MGE</a>
-<a class="act" href="aoo.html">AoO</a>
-<a href="calendar.html">Calendar</a>
+<a href="index.html">Home</a><a href="kvk.html">KvK</a><a href="dkp.html">DKP</a>
+<a href="mge.html">MGE</a><a class="act" href="aoo.html">AoO</a><a href="calendar.html">Calendar</a>
 </nav>
-<header>
-<div class="crest">[T:MD] The Mighty Ducks</div>
-<h1>ARK OF OSIRIS (AoO)</h1>
-</header>
-<section class="card hero">
-<div class="time" id="ml">Match Start: 12.27 Sunday • 14 UTC</div>
-<div id="ob" class="hide">
-<p>Sign up by entering your in-game player name in the official application form.</p>
-<a class="btn" id="ab" target="_blank" rel="noopener">Apply for AoO</a>
-</div>
-<div id="cb" class="hide"><p class="soon">AoO Plan Coming Soon</p></div>
+<section class="cd">
+<h1>ARK OF OSIRIS PLAN</h1>
+<div class="sub">12.27 Sunday • 14 UTC • [T:MD] The Mighty Ducks</div>
 </section>
-<section class="card">
-<div class="hd"><h2>Matchup</h2><span class="bdg">Team I • Golden</span></div>
-<div class="vs">
-<div class="sd">
-<div class="sn"><span>Iset (Our Side)</span><span>Rating: A</span></div>
-<div class="tg">[T:MD] The Mighty Ducks</div>
-<div class="st"><span>Matchmaking Rating</span><strong>1,519,114,252</strong></div>
-<div class="st"><span>Combatants</span><strong>15/30</strong></div>
+<section class="cd"><input class="sq" id="q" placeholder="Type your name for full task summary (e.g. Bari, Kitti)..."></section>
+<section class="cd sum hide" id="sm"></section>
+<div class="tb" id="tb">
+<button class="act" data-t="ro">Roster</button>
+<button data-t="tp">Teleport</button>
+<button data-t="as">A Site</button>
+<button data-t="bs">B Site</button>
+<button data-t="op">Open</button>
+<button data-t="ti">Tips</button>
 </div>
-<div class="sd seth">
-<div class="sn"><span>Seth (Opponent)</span><span>Rating: A</span></div>
-<div class="tg">[???] ??????</div>
-<div class="st"><span>Matchmaking Rating</span><strong>1,499,501,433</strong></div>
-<div class="st"><span>Combatants</span><strong>15/30</strong></div>
-</div>
-</div>
-</section>
-<section class="card">
-<div class="hd"><h2>Registered Roster</h2><span class="bdg">13 Players • 5 Coordinators</span></div>
-<div class="pl" id="rl"></div>
-</section>
-<section class="card hide" id="lc">
-<div class="hd"><h2>Signed-up Players</h2><span class="bdg" id="cnt">0</span></div>
-<div id="list"><p class="em">Loading sign-ups...</p></div>
-</section>
+<section class="cd" id="pl"></section>
 <footer>Built for Kingdom #3173 • [T:MD] The Mighty Ducks</footer>
 </main>
 <script>
-const $=id=>document.getElementById(id),H=["https","://","docs",".","goo","gle",".","com"].join("");
-$("ab").href=H+"/forms/d/e/1FAIpQLSeFQRmAuxBBLLWcagtboelHQsB2uN1lXSuTuSQqwHobTgg7WQ/viewform?usp=sharing&ouid=112528351169927227638";
-const CSV=H+"/spreadsheets/d/e/2PACX-1vTof8BAvDz1uPA30ZetL57Qshlp16XPoshKTxu59pulRS0bpbgwXJZRvR8ZreQwi0okdxyxK91Hh6yZ/pub?gid=1086160760&single=true&output=csv";
-const R=[["C1","Stripperplate"],["C2","Jenciᴴᵘⁿ"],["C3","Sarkcsillag"],["C4","亗 Hunter シ"],["C5","Juveᴴᵘⁿ"],["6.","Peche JP"],["7.","ᴹᴰHappyCat"],["8.","kittiᴴᵘⁿ"],["9.","Troy 991"],["10.","Cat meows"],["11.","Zinc 68"],["12.","ᴹᴰKecsuhun"],["13.","Bari ᴴᵘⁿ"]];
-R.forEach(([b,n])=>{const d=document.createElement("div"),c=b[0]==="C";d.className=c?"pi c":"pi";d.innerHTML='<span class="'+(c?"cb":"nm")+'">'+b+"</span>";const s=document.createElement("span");s.textContent=n;d.appendChild(s);$("rl").appendChild(d);});
-const DAY=864e5,A=Date.UTC(2026,11,21),ds=Math.floor((Date.now()-A)/DAY),ci=Math.floor(ds/14),di=((ds%14)+14)%14;
-const sun=new Date(A+((di<=6?ci:ci+1)*14+6)*DAY),p=v=>String(v).padStart(2,"0");
-$("ml").textContent="Match Start: "+p(sun.getUTCMonth()+1)+"."+p(sun.getUTCDate())+" Sunday • 14 UTC";
-const fk=ms=>{const d=new Date(ms);return d.getUTCFullYear()+p(d.getUTCMonth()+1)+p(d.getUTCDate());};
-const dk=t=>{const m=String(t||"").match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);return m?m[1]+p(m[2])+p(m[3]):"";};
-const pl=l=>{const o=[];let c="",q=0;for(let i=0;i<l.length;i++){const h=l[i];if(h==='"'){if(q&&l[i+1]==='"'){c+='"';i++;}else q=!q;}else if(h===","&&!q){o.push(c);c="";}else c+=h;}o.push(c);return o;};
-if(di>=0&&di<=4){
-$("ob").classList.remove("hide");$("lc").classList.remove("hide");
-const ws=A+ci*14*DAY,f=fk(ws),t=fk(ws+4*DAY);
-fetch(CSV+"&t="+Date.now()).then(r=>r.text()).then(tx=>{
-const ns=tx.split(/\r?\n/).filter(Boolean).slice(1).map(pl).filter(c=>{const k=dk(c[0]);return k&&k>=f&&k<=t&&(c[1]||"").trim();}).map(c=>c[1].trim());
-$("cnt").textContent=ns.length;$("list").innerHTML="";
-if(!ns.length){$("list").innerHTML='<p class="em">No sign-ups yet for this match.</p>';return;}
-const g=document.createElement("div");g.className="pl";
-ns.forEach((n,i)=>{const d=document.createElement("div");d.className="pi";d.innerHTML='<span class="nm">'+(i+1)+".</span>";const s=document.createElement("span");s.textContent=n;d.appendChild(s);g.appendChild(d);});
-$("list").appendChild(g);
-}).catch(()=>{$("list").innerHTML='<p class="em">Could not load sign-ups right now.</p>';});
-}else{$("cb").classList.remove("hide");}
+const $=i=>document.getElementById(i);
+const ALL=[
+["Roster","Stripperplate","B open"],["Roster","Jenci","B garrison/rally/open"],
+["Roster","Sarkcsillag","B garrison/Filling"],["Roster","Hunter","A garrison/rally/open"],
+["Roster","Juvehun","A garrison/filling"],["Roster","Peche JP","A open"],
+["Roster","Happy Cat","B open"],["Roster","Kitti","B garrison/filling"],
+["Roster","Troy 991","B filling"],["Roster","Cat meows","B rally/filling"],
+["Roster","Zinc 68","A open"],["Roster","Bari","A garrison/filling"],
+["Roster","Kecsuhun","A rally/filling"],
+["Teleport","Hunter","Wave 1 (52:30) • A Obelisk"],["Teleport","Juvehun","Wave 1 (52:30) • A Obelisk"],
+["Teleport","Peche JP","Wave 1 (52:30) • A Obelisk"],["Teleport","Zinc 68","Wave 1 (52:30) • A Obelisk"],
+["Teleport","Bari","Wave 1 (52:30) • A Obelisk"],["Teleport","Kecsuhun","Wave 1 (52:30) • A Obelisk"],
+["Teleport","Stripperplate","Wave 1 (52:30) • B Obelisk"],["Teleport","Jenci","Wave 1 (52:30) • B Obelisk"],
+["Teleport","Sarkcsillag","Wave 1 (52:30) • B Obelisk"],["Teleport","Happy Cat","Wave 1 (52:30) • B Obelisk"],
+["Teleport","Kitti","Wave 1 (52:30) • B Obelisk"],["Teleport","Troy 991","Wave 1 (52:30) • B Obelisk"],
+["Teleport","Cat meows","Wave 1 (52:30) • B Obelisk"],
+["Start","Stripperplate","Quick Obelisk Capture (t1) • A"],["Start","Jenci","Quick Obelisk Capture (t1) • B"],
+["Start","Hunter","Defense rally • A"],["Start","Sarkcsillag","Defense rally • B"],
+["Start","Kecsuhun","Enemy obelisk rally • A"],["Start","Cat meows","Enemy obelisk rally • B"],
+["A Def","Bari","Shrine of war (1M Archer) • Garrison"],["A Def","Juvehun","Shrine of war (1M Archer) • Filling"],
+["A Def","Kecsuhun","Shrine of war (1M Archer) • Filling"],["A Def","Juvehun","Sky Altar (1.5M Inf) • Garrison"],
+["A Def","Bari","Sky Altar (1.5M Inf) • Filling"],["A Def","Kecsuhun","Sky Altar (1.5M Inf) • Filling"],
+["A Def","Zinc 68","Sky Altar (1.5M Inf) • Filling"],["A Def","Hunter","Obelisk (1.5M Inf) • Garrison"],
+["A Atk","Kecsuhun","Shrine of Life (1M Cav) • Rally"],["A Atk","Bari","Shrine of Life (1M Cav) • Filling"],
+["A Atk","Juvehun","Shrine of Life (1M Cav) • Filling"],["A Atk","Hunter","Desert Altar (1.5M Cav) • Rally"],
+["A Atk","Juvehun","Desert Altar (1.5M Cav) • Filling"],["A Atk","Bari","Desert Altar (1.5M Cav) • Filling"],
+["A Atk","Kecsuhun","Desert Altar (1.5M Cav) • Filling"],["A Atk","Peche JP","Desert Altar (1.5M Cav) • Filling"],
+["B Def","Sarkcsillag","Shrine of Life (1M Archer) • Garrison"],["B Def","Kitti","Shrine of Life (1M Archer) • Filling"],
+["B Def","Cat meows","Shrine of Life (1M Archer) • Filling"],["B Def","Kitti","Desert Altar (1.5M Inf) • Garrison"],
+["B Def","Sarkcsillag","Desert Altar (1.5M Inf) • Filling"],["B Def","Jenci","Desert Altar (1.5M Inf) • Filling"],
+["B Def","Cat meows","Desert Altar (1.5M Inf) • Filling"],["B Def","Troy 991","Desert Altar (1.5M Inf) • Filling"],
+["B Def","Jenci","Obelisk (1.5M Inf) • Garrison"],
+["B Atk","Jenci","Shrine of war (1M Cav) • Rally"],["B Atk","Kitti","Shrine of war (1M Cav) • Filling"],
+["B Atk","Sarkcsillag","Shrine of war (1M Cav) • Filling"],["B Atk","Cat meows","Shrine of war (1M Cav) • Filling"],
+["B Atk","Cat meows","Sky Altar (1.5M Cav) • Rally"],["B Atk","Kitti","Sky Altar (1.5M Cav) • Filling"],
+["B Atk","Sarkcsillag","Sky Altar (1.5M Cav) • Filling"],["B Atk","Troy 991","Sky Altar (1.5M Cav) • Filling"],
+["Open","Hunter","A1 Open Team"],["Open","Zinc 68","A1 Open Team"],["Open","Peche JP","A1 Open Team"],
+["Open","Stripperplate","B1 Open Team"],["Open","Happy Cat","B1 Open Team"],["Open","Jenci","B1 Open Team"],
+["Other","Troy 991","Monitor & recapture outposts on your side"]
+];
+let tab="ro",q="";
+const rw=(a,b="")=>'<div class="rw'+(q&&(a+" "+b).toLowerCase().includes(q)?" hl":"")+'"><span>'+a+"</span><small>"+b+"</small></div>";
+const sec=(c,t,k)=>'<div class="bx '+c+'"><h3>'+t+"</h3>"+ALL.filter(x=>x[0]===k).map(x=>rw(x[1],x[2])).join("")+"</div>";
+const NT="Fill rallies on your side, then march to your obelisk. Use 25%+ capacity boost (50% best). PAY ATTENTION TO MARKERS!";
+function dr(){
+const sm=$("sm");
+if(q){
+const hits=ALL.filter(x=>x[1].toLowerCase().includes(q));
+sm.classList.remove("hide");
+sm.innerHTML='<div class="hd"><h2>Task Summary</h2><span class="bg">'+hits.length+' items</span></div>'+
+(hits.length?hits.map(x=>'<div class="rw"><span><strong>'+x[0]+":</strong> "+x[2]+"</span><small>"+x[1]+"</small></div>").join(""):"No matching player.");
+}else{sm.classList.add("hide");}
+const e=$("pl");
+if(tab==="ro")e.innerHTML='<div class="hd"><h2>Ark Roster</h2><span class="bg">13 Players</span></div>'+ALL.filter(x=>x[0]==="Roster").map((x,i)=>rw((i+1)+". "+x[1],x[2])).join("");
+else if(tab==="tp")e.innerHTML='<div class="nt">1. Koordinators (green): 0–2s • 2. Starting task (red): 2–4s • Others (blue).</div>'+sec("","Teleport Wave 1 (52:30)","Teleport")+sec("r","Tasks at the Start","Start");
+else if(tab==="as")e.innerHTML='<div class="nt">'+NT+'</div><div class="gr">'+sec("","A Site • Defending","A Def")+sec("r","A Site • Attacking","A Atk")+"</div>";
+else if(tab==="bs")e.innerHTML='<div class="nt">'+NT+'</div><div class="gr">'+sec("","B Site • Defending","B Def")+sec("r","B Site • Attacking","B Atk")+"</div>";
+else if(tab==="op")e.innerHTML='<div class="nt">Move to center 4 min before ark arrives! At start, A1 and B1 form a ball near Desert Altar.</div>'+sec("","Open Teams","Open")+sec("r","Other Tasks","Other");
+else e.innerHTML="<h3>Before Match</h3>"+["1. No units in hospital","2. All units at home","3. Proper equipment & armaments","4. Buffs + Capacity boost ON","5. No War Frenzy!","6. Join Discord voice"].map(s=>'<label class="ck"><input type="checkbox">'+s+"</label>").join("")+"<h3>During Match</h3>"+rw("1. Always pay attention to markers!")+rw("2. Use all 5 marches (farm if low).")+rw("3. Team victory comes first!");
+}
+document.querySelectorAll("#tb button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#tb button").forEach(x=>x.classList.remove("act"));b.classList.add("act");tab=b.dataset.t;dr();});
+$("q").oninput=e=>{q=e.target.value.trim().toLowerCase();dr();};
+dr();
 </script>
 </body>
 </html>
