@@ -3,82 +3,96 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KD #3173 — AoO Plan</title>
+<title>KD #3173 — AoO</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon.png">
 <meta name="theme-color" content="#070d19">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;font:13px/1.4 system-ui,sans-serif;color:#eef2f9;background:linear-gradient(160deg,#050a14,#0b162c 55%,#070d19);padding:12px 11px 28px;display:flex;justify-content:center}
+body{min-height:100vh;font:14px/1.45 system-ui,sans-serif;color:#eef2f9;background:radial-gradient(circle at 50% 0%,#d9b15f33,transparent 48%),linear-gradient(160deg,#050a14,#0b162c 55%,#070d19);padding:16px 12px 32px;display:flex;justify-content:center}
 .w{width:100%;max-width:740px}
-nav,.tb,.sg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:9px}
-.sg{justify-content:flex-start;margin:7px 0 0}
-nav a,.tb button,.sg button{padding:6px 11px;border-radius:99px;border:1px solid #d9b15f66;background:#0d182ed9;color:#f5d88c;text-decoration:none;font:700 12px system-ui;cursor:pointer}
-nav a.act,.tb button.act{background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d}
-.tb [data-t=as]{border-color:#38bdf899;color:#7dd3fc}
-.tb [data-t=bs]{border-color:#a78bfa99;color:#ddd6fe}
-.tb [data-t=as].act{background:#0284c7;color:#fff}
-.tb [data-t=bs].act{background:#7c3aed;color:#fff}
-.cd{background:#0d182ed9;border:1px solid #d9b15f66;border-radius:13px;padding:12px;margin-bottom:9px}
-.sa{border-color:#38bdf8aa}.sb{border-color:#a78bfaaa}.sum{border-color:#f5d88c;background:#d9b15f1f}
-h1{font:700 20px Georgia,serif;color:#f5d88c;text-align:center}
-h2{font:700 14px Georgia,serif;color:#f5d88c}
-h3{font:700 11px system-ui;color:#f5d88c;text-transform:uppercase;margin:6px 0 4px}
-.sub{text-align:center;color:#a7f3d0;font:700 12px system-ui;margin-top:2px}
-.hd,.rw{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.hd{margin-bottom:6px}
-.bg{padding:2px 8px;border-radius:99px;border:1px solid #d9b15f;color:#f5d88c;font:700 11px system-ui}
-.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
-.bx{padding:9px;border-radius:10px;background:#050a14a6;border:1px solid #38bdf899}
-.bx.sb{border-color:#a78bfa99}.bx.sh{border-color:#facc15aa;background:#facc150f}
-.bx.al{border-color:#fb923caa;background:#fb923c0f}.bx.ob{border-color:#10b981aa;background:#10b9810f}
-.sq{width:100%;padding:9px 11px;border-radius:9px;border:1px solid #d9b15f66;background:#050a14d0;color:#fff;font-size:14px}
-.rw{padding:6px 8px;border-radius:7px;background:#ffffff0d;border:1px solid #ffffff12;border-left:3px solid #ffffff22;margin-bottom:4px}
-.rw.sa{border-left-color:#38bdf8}.rw.sb{border-left-color:#a78bfa}
-.rw.sh{border-left-color:#facc15;background:#facc1514}.rw.al{border-left-color:#fb923c;background:#fb923c14}.rw.ob{border-left-color:#10b981;background:#10b98114}
-.rw small{color:#93a3bf;text-align:right}.rw.hl{border-color:#f5d88c;background:#d9b15f40;font-weight:800}
-.nt{padding:7px 9px;border-radius:8px;background:#d9b15f1a;border:1px solid #d9b15f55;font-size:12px;margin-bottom:7px}
-.ck{display:flex;gap:7px;padding:6px 8px;border-radius:7px;background:#ffffff0d;margin-bottom:4px}
+nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
+nav a{padding:6px 12px;border-radius:99px;border:1px solid #d9b15f66;background:#0d182ed9;color:#f5d88c;text-decoration:none;font:700 12px system-ui}
+nav a.act,nav a:hover{background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d}
+.cd{background:#0d182ed9;border:1px solid #d9b15f88;border-radius:16px;padding:18px;margin-bottom:12px;text-align:center;box-shadow:0 12px 32px #00000070}
+.bg{display:inline-block;padding:4px 12px;border-radius:99px;border:1px solid #d9b15f;color:#f5d88c;font:700 11px system-ui;letter-spacing:.08em;text-transform:uppercase;background:#d9b15f1f;margin-bottom:8px}
+h1{font:700 clamp(23px,5vw,32px) Georgia,serif;color:#f5d88c;margin-bottom:8px}
+h2{font:700 16px Georgia,serif;color:#f5d88c}
+.msg{max-width:540px;margin:0 auto;font-size:15px}
+.sub{color:#93a3bf;font-size:12px;margin-top:8px}
+.vs,.pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:9px;margin-top:10px;text-align:left}
+.tm{padding:14px;border-radius:13px;background:#050a14b0;border:1px solid #38bdf899;text-align:center}
+.tm.op{border-color:#f43f5e99}
+.nm{font:700 14px system-ui;color:#7dd3fc}
+.tm.op .nm{color:#fda4af}
+.sc{font:800 30px system-ui;color:#f5d88c;font-variant-numeric:tabular-nums;margin:4px 0}
+.tm.op .sc{color:#eef2f9}
+.bt{display:inline-block;margin-top:10px;padding:11px 20px;border-radius:10px;background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d;text-decoration:none;font-weight:800}
+.hd{display:flex;justify-content:space-between;align-items:center}
+.pi{padding:8px 10px;border-radius:9px;background:#050a14a6;border:1px solid #ffffff14;font-weight:600}
 .hide{display:none}
 footer{text-align:center;font-size:11px;color:#93a3bf}
 </style>
 </head>
 <body>
 <main class="w">
-<nav><a href="index.html">Home</a><a href="kvk.html">KvK</a><a href="dkp.html">DKP</a><a href="mge.html">MGE</a><a class="act" href="aoo.html">AoO</a><a href="calendar.html">Calendar</a></nav>
-<section class="cd"><h1>ARK OF OSIRIS PLAN</h1><div class="sub">12.27 Sunday • 14 UTC • [T:MD] The Mighty Ducks</div></section>
-<section class="cd"><input class="sq" id="q" placeholder="Type your name (e.g. J)..." autocomplete="off"><div class="sg hide" id="sg"></div></section>
-<section class="cd sum hide" id="sm"></section>
-<div class="tb" id="tb"><button class="act" data-t="ro">Roster</button><button data-t="tp">Teleport</button><button data-t="st">Start</button><button data-t="as">A Site</button><button data-t="bs">B Site</button><button data-t="op">Open</button><button data-t="ti">Tips</button></div>
-<section class="cd" id="pl"></section>
+<nav>
+<a href="index.html">Home</a><a href="kvk.html">KvK</a><a href="dkp.html">DKP</a>
+<a href="mge.html">MGE</a><a class="act" href="aoo.html">AoO</a><a href="calendar.html">Calendar</a>
+</nav>
+<div id="win">
+<section class="cd">
+<div class="bg">Golden Battlefield • Victory</div>
+<h1>THE DUCKS RULED THE ARENA!</h1>
+<p class="msg">Huge congratulations to Team I for an unstoppable performance on the Golden Battlefield. Sharp calls, fearless rallies, and true teamwork brought another proud win home to Kingdom #3173!</p>
+<div class="sub">Battle Report • 2026/12/27 16:04</div>
+</section>
+<section class="cd"><div class="vs">
+<div class="tm"><div class="nm">[T:MD]The Mighty Ducks</div><div class="sub">Team I • Winners</div><div class="sc">45,387</div><div class="sub">13/30 Combatants</div></div>
+<div class="tm op"><div class="nm">[GTD!]Glory to Dawn</div><div class="sub">Team I • Opponent</div><div class="sc">18,387</div><div class="sub">9/30 Combatants</div></div>
+</div></section>
+</div>
+<div id="reg" class="hide">
+<section class="cd">
+<div class="bg">Match Start: 01.10 Sunday • 14 UTC</div>
+<h1>ARK OF OSIRIS (AoO)</h1>
+<p class="msg">Sign up by entering your in-game player name in the official application form.</p>
+<a class="bt" id="ab" target="_blank" rel="noopener">Apply for AoO</a>
+</section>
+<section class="cd">
+<div class="hd"><h2>Signed-up Players</h2><span class="bg" id="cnt" style="margin:0">0</span></div>
+<div id="ls" class="sub">Loading sign-ups...</div>
+</section>
+</div>
 <footer>Built for Kingdom #3173 • [T:MD] The Mighty Ducks</footer>
 </main>
 <script>
-const $=i=>document.getElementById(i);
-const N=["Stripperplate","Jenci","Sarkcsillag","Hunter","Juvehun","Peche JP","Happy Cat","Kitti","Troy 991","Cat meows","Zinc 68","Bari","Kecsuhun"];
-const RL=["B open","B garrison/rally/open","B garrison/Filling","A garrison/rally/open","A garrison/filling","A open","B open","B garrison/filling","B filling","B rally/filling","A open","A garrison/filling","A rally/filling"];
-const ALL=N.map((n,i)=>["Roster",n,RL[i]]);
-[["Teleport","Wave 1 (52:30) • A Obelisk",[3,4,5,10,11,12]],["Teleport","Wave 1 (52:30) • B Obelisk",[0,1,2,6,7,8,9]],["Start","Quick Obelisk Capture (t1) • A",[0]],["Start","Quick Obelisk Capture (t1) • B",[1]],["Start","Defense rally • A",[3]],["Start","Defense rally • B",[2]],["Start","Enemy obelisk rally • A",[12]],["Start","Enemy obelisk rally • B",[9]],["A Def","Shrine of war (1M Archer) • Garrison",[11]],["A Def","Shrine of war (1M Archer) • Filling",[4,12]],["A Def","Sky Altar (1.5M Inf) • Garrison",[4]],["A Def","Sky Altar (1.5M Inf) • Filling",[11,12,10]],["A Def","Obelisk (1.5M Inf) • Garrison",[3]],["A Atk","Shrine of Life (1M Cav) • Rally",[12]],["A Atk","Shrine of Life (1M Cav) • Filling",[11,4]],["A Atk","Desert Altar (1.5M Cav) • Rally",[3]],["A Atk","Desert Altar (1.5M Cav) • Filling",[4,11,12,5]],["B Def","Shrine of Life (1M Archer) • Garrison",[2]],["B Def","Shrine of Life (1M Archer) • Filling",[7,9]],["B Def","Desert Altar (1.5M Inf) • Garrison",[7]],["B Def","Desert Altar (1.5M Inf) • Filling",[2,1,9,8]],["B Def","Obelisk (1.5M Inf) • Garrison",[1]],["B Atk","Shrine of war (1M Cav) • Rally",[1]],["B Atk","Shrine of war (1M Cav) • Filling",[7,2,9]],["B Atk","Sky Altar (1.5M Cav) • Rally",[9]],["B Atk","Sky Altar (1.5M Cav) • Filling",[7,2,8]],["Open","A1 Open Team",[3,10,5]],["Open","B1 Open Team",[0,6,1]],["Other","Monitor & recapture outposts on your side",[8]]].forEach(([k,d,a])=>a.forEach(p=>ALL.push([k,N[p],d])));
-let tab="ro",q="";
-const tc=s=>/shrine/i.test(s)?" sh":/altar/i.test(s)?" al":/obelisk/i.test(s)?" ob":/(^|[• ])A( |$)/.test(s)?" sa":/(^|[• ])B( |$)/.test(s)?" sb":"";
-const rw=(a,b="",c="")=>`<div class="rw${c||tc(a+" "+b)}${q&&(a+" "+b).toLowerCase().includes(q)?" hl":""}"><span>${a}</span><small>${b}</small></div>`;
-const bld=k=>{const g={};ALL.filter(x=>x[0]===k).forEach(x=>{const p=x[2].split(" • ");(g[p[0]]=g[p[0]]||[]).push([x[1],p[1]||""]);});return Object.entries(g).map(([t,a])=>`<div class="bx${tc(t)}"><h3>${t}</h3>${a.map(x=>rw(x[0],x[1],tc(t))).join("")}</div>`).join("");};
-const NT="Fill rallies on your side, then march to your obelisk. Use 25%+ capacity boost (50% best). PAY ATTENTION TO MARKERS!";
-function dr(){
-const sg=$("sg"),sm=$("sm");
-if(q){const ms=N.filter(n=>n.toLowerCase().includes(q)&&n.toLowerCase()!==q);sg.classList.toggle("hide",!ms.length);sg.innerHTML=ms.map(n=>`<button type="button" data-n="${n}">${n}</button>`).join("");sg.querySelectorAll("button").forEach(b=>b.onclick=()=>{$("q").value=b.dataset.n;q=b.dataset.n.toLowerCase();dr();});const hits=ALL.filter(x=>x[1].toLowerCase().includes(q));sm.classList.remove("hide");sm.innerHTML=`<div class="hd"><h2>Task Summary</h2><span class="bg">${hits.length} items</span></div>`+(hits.length?hits.map(x=>rw(`<strong>${x[0]}:</strong> ${x[2]}`,x[1])).join(""):"No matching player.");}else{sg.classList.add("hide");sm.classList.add("hide");}
-const e=$("pl");e.className="cd"+(tab==="as"?" sa":tab==="bs"?" sb":"");
-if(tab==="ro")e.innerHTML=`<div class="hd"><h2>Ark Roster</h2><span class="bg">13 Players</span></div>`+N.map((n,i)=>rw(`${i+1}. ${n}`,RL[i])).join("");
-else if(tab==="tp")e.innerHTML=`<div class="nt">1. Koordinators (green): 0–2s • 2. Starting task (red): 2–4s • Others (blue).</div><div class="gr"><div class="bx"><h3>A Site • Wave 1 (52:30)</h3>${ALL.filter(x=>x[0]==="Teleport"&&x[2].includes("• A")).map(x=>rw(x[1],"52:30"," sa")).join("")}</div><div class="bx sb"><h3>B Site • Wave 1 (52:30)</h3>${ALL.filter(x=>x[0]==="Teleport"&&x[2].includes("• B")).map(x=>rw(x[1],"52:30"," sb")).join("")}</div></div>`;
-else if(tab==="st")e.innerHTML=`<div class="hd"><h2>Tasks at the Start</h2><span class="bg">A: Blue • B: Purple</span></div>`+ALL.filter(x=>x[0]==="Start").map(x=>rw(x[2],x[1])).join("");
-else if(tab==="as")e.innerHTML=`<div class="nt">${NT}</div><h3>A Site • Defending</h3><div class="gr">${bld("A Def")}</div><h3>A Site • Attacking</h3><div class="gr">${bld("A Atk")}</div>`;
-else if(tab==="bs")e.innerHTML=`<div class="nt">${NT}</div><h3>B Site • Defending</h3><div class="gr">${bld("B Def")}</div><h3>B Site • Attacking</h3><div class="gr">${bld("B Atk")}</div>`;
-else if(tab==="op")e.innerHTML=`<div class="nt">Move to center 4 min before ark arrives! At start, A1 and B1 form a ball near Desert Altar.</div><div class="gr"><div class="bx"><h3>A1 Open Team</h3>${ALL.filter(x=>x[0]==="Open"&&x[2][0]==="A").map(x=>rw(x[1],"A1"," sa")).join("")}</div><div class="bx sb"><h3>B1 Open Team</h3>${ALL.filter(x=>x[0]==="Open"&&x[2][0]==="B").map(x=>rw(x[1],"B1"," sb")).join("")}</div></div><h3>Other Tasks</h3>`+ALL.filter(x=>x[0]==="Other").map(x=>rw(x[1],x[2])).join("");
-else e.innerHTML=`<h3>Before Match</h3>${["1. No units in hospital","2. All units at home","3. Proper equipment & armaments","4. Buffs + Capacity boost ON","5. No War Frenzy!","6. Join Discord voice"].map(s=>`<label class="ck"><input type="checkbox">${s}</label>`).join("")}<h3>During Match</h3>${rw("1. Always pay attention to markers!")}${rw("2. Use all 5 marches (farm if low).")}${rw("3. Team victory comes first!")}`;
+if (Date.now() >= Date.UTC(2027, 0, 4)) {
+  document.getElementById("win").classList.add("hide");
+  document.getElementById("reg").classList.remove("hide");
+  const H = ["https", "://", "docs", ".", "goo", "gle", ".", "com"].join("");
+  document.getElementById("ab").href = H + "/forms/d/e/1FAIpQLSeFQRmAuxBBLLWcagtboelHQsB2uN1lXSuTuSQqwHobTgg7WQ/viewform?usp=sharing&ouid=112528351169927227638";
+  const CSV = H + "/spreadsheets/d/e/2PACX-1vTof8BAvDz1uPA30ZetL57Qshlp16XPoshKTxu59pulRS0bpbgwXJZRvR8ZreQwi0okdxyxK91Hh6yZ/pub?gid=1086160760&single=true&output=csv";
+  const p = v => String(v).padStart(2, "0");
+  const dk = t => { const m = String(t || "").match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); return m ? m[1] + p(m[2]) + p(m[3]) : ""; };
+  fetch(CSV + "&t=" + Date.now()).then(r => r.text()).then(tx => {
+    const ns = tx.split(/\r?\n/).slice(1).map(l => l.split(",")).filter(c => {
+      const k = dk(c[0]);
+      return k >= "20270104" && k <= "20270108" && (c[1] || "").trim();
+    }).map(c => c[1].replace(/^"|"$/g, "").trim());
+    document.getElementById("cnt").textContent = ns.length;
+    const ls = document.getElementById("ls");
+    ls.className = ns.length ? "pl" : "sub";
+    ls.innerHTML = "";
+    if (!ns.length) { ls.textContent = "No sign-ups yet for this match."; return; }
+    ns.forEach((n, i) => {
+      const d = document.createElement("div");
+      d.className = "pi";
+      d.textContent = (i + 1) + ". " + n;
+      ls.appendChild(d);
+    });
+  }).catch(() => { document.getElementById("ls").textContent = "Could not load sign-ups right now."; });
 }
-$("tb").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#tb button").forEach(x=>x.classList.remove("act"));b.classList.add("act");tab=b.dataset.t;dr();};
-$("q").oninput=e=>{q=e.target.value.trim().toLowerCase();dr();};
-dr();
 </script>
 </body>
 </html>
