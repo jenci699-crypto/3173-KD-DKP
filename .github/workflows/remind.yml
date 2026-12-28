@@ -3,26 +3,15 @@ on:
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
-
 jobs:
   notify:
     runs-on: ubuntu-latest
     steps:
-      - name: Restore sent log
-        uses: actions/cache@v4
-        with:
-          path: .sent.json
-          key: sent-${{ github.run_id }}
-          restore-keys: |
-            sent-
-
       - name: Send Discord reminders
         env:
           WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         run: |
-          node << 'EOF'
-          const fs = require("fs");
-
+          node -e '
           const KVK = [
             ["2026-12-28T12:00:00Z", "RCF - Coalition 4+1"],
             ["2026-12-29T00:00:00Z", "Pre-KvK Training / Tide of Spring Farming"],
@@ -87,7 +76,6 @@ jobs:
             ["2027-02-11T20:00:00Z", "Ancient Ruins"],
             ["2027-02-13T00:00:00Z", "LK Ends"]
           ];
-
           const OTHER = [
             ["2026-12-28", "2027-01-02", "Archer MGE"],
             ["2026-12-29", "2026-12-31", "Wheel of Fortune (Archer)"],
@@ -125,53 +113,29 @@ jobs:
             ["2027-02-06", "2027-02-07", "Ark of Osiris / Champions of Olympia"],
             ["2027-02-08", "2027-02-13", "Infantry MGE"]
           ];
-
-          const sent = new Set(fs.existsSync(".sent.json") ? JSON.parse(fs.readFileSync(".sent.json", "utf8")) : []);
-          const now = new Date();
-          const ms = now.getTime();
-
-          const send = async (content) => {
-            if (!process.env.WEBHOOK) throw new Error("Missing DISCORD_WEBHOOK secret");
-            const res = await fetch(process.env.WEBHOOK, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ content })
-            });
-            if (!res.ok) throw new Error(`Discord webhook failed: ${res.status} ${await res.text()}`);
-          };
-
+          const now = new Date(), ms = now.getTime();
+          const send = content => fetch(process.env.WEBHOOK, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ content: content + "\n@everyone", allowed_mentions: { parse: ["everyone"] } })
+          });
           (async () => {
             for (const [iso, name] of KVK) {
-              const key = `kvk:${iso}:${name}`;
               const diff = Date.parse(iso) - ms;
-              if (!sent.has(key) && diff > 25 * 60000 && diff <= 60 * 60000) {
-                const unix = Math.floor(Date.parse(iso) / 1000);
-                await send(`**[KD 3173 KvK]** ${name} starts <t:${unix}:R> (<t:${unix}:F>)`);
-                sent.add(key);
+              if (diff > 50 * 60000 && diff <= 60 * 60000) {
+                await send("**[KD 3173 KvK]** " + name + " starts in ~1 hour (" + iso.replace("T", " ").slice(0, 16) + " UTC)");
               }
             }
-
-            const sDay = now.toISOString().slice(0, 10);
-            const weeklyKey = `weekly:${sDay}`;
-            if (now.getUTCDay() === 1 && !sent.has(weeklyKey)) {
-              const dayStart = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
-              const wEnd = dayStart + 7 * 86400000;
+            if (now.getUTCDay() === 1 && now.getUTCHours() === 0 && now.getUTCMinutes() < 10) {
+              const wEnd = ms + 7 * 86400000;
+              const sDay = now.toISOString().slice(0, 10);
               const eDay = new Date(wEnd - 86400000).toISOString().slice(0, 10);
-              const k = KVK.filter(([iso]) => Date.parse(iso) >= dayStart && Date.parse(iso) < wEnd)
-                .map(([iso, n]) => `• ${iso.slice(5, 10)} ${iso.slice(11, 16)} UTC — ${n}`);
+              const k = KVK.filter(([iso]) => Date.parse(iso) >= ms && Date.parse(iso) < wEnd)
+                .map(([iso, n]) => "• " + iso.slice(5, 10) + " " + iso.slice(11, 16) + " UTC — " + n);
               const o = OTHER.filter(([s, e]) => e >= sDay && s <= eDay)
-                .map(([s, e, n]) => `• ${s.slice(5)}${s === e ? "" : ` → ${e.slice(5)}`} — ${n}`);
-              const lines = [
-                `**[KD 3173] Weekly Overview (${sDay} → ${eDay}, UTC)**`,
-                "**KvK Events:**",
-                ...(k.length ? k : ["• None"]),
-                "**Other Events:**",
-                ...(o.length ? o : ["• None"])
-              ];
-              await send(lines.join("\n").slice(0, 1950));
-              sent.add(weeklyKey);
+                .map(([s, e, n]) => "• " + s.slice(5) + (s === e ? "" : " → " + e.slice(5)) + " — " + n);
+              const lines = ["**[KD 3173] Weekly Overview (" + sDay + " → " + eDay + ", UTC)**", "**KvK Events:**", ...(k.length ? k : ["• None"]), "**Other Events:**", ...(o.length ? o : ["• None"])];
+              await send(lines.join("\n").slice(0, 1940));
             }
-
-            fs.writeFileSync(".sent.json", JSON.stringify([...sent]));
           })();
-          EOF
+          '
