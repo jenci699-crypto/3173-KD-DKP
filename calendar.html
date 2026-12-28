@@ -3,139 +3,132 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kingdom #3173 — Calendar</title>
+<title>KD #3173 — Calendar</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
 <meta name="theme-color" content="#070d19">
 <style>
-:root{--gold:#d9b15f;--gold2:#f5d88c;--txt:#eef2f9;--mut:#93a3bf;--card:rgba(13,24,46,.84)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;font-family:system-ui,-apple-system,sans-serif;color:var(--txt);background:radial-gradient(circle at 20% 0%,rgba(217,177,95,.18),transparent 42%),linear-gradient(160deg,#050a14,#0b162c 55%,#070d19);padding:18px 14px 36px;display:flex;justify-content:center}
+body{min-height:100vh;font:13px/1.4 system-ui,sans-serif;color:#eef2f9;background:linear-gradient(160deg,#050a14,#0b162c 55%,#070d19);padding:14px 11px 28px;display:flex;justify-content:center}
 .w{width:100%;max-width:740px}
-nav,.flt{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
-nav a,.flt button{padding:7px 12px;border-radius:99px;border:1px solid rgba(217,177,95,.42);background:var(--card);color:var(--gold2);text-decoration:none;font-size:12px;font-weight:700;cursor:pointer}
-nav a.act,.flt button.act{background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d}
-header,.card{background:var(--card);border:1px solid rgba(217,177,95,.42);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+nav,.fl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:11px}
+nav a,.fl button{padding:6px 12px;border-radius:99px;border:1px solid #d9b15f66;background:#0d182ed9;color:#f5d88c;text-decoration:none;font:700 12px system-ui;cursor:pointer}
+nav a.act,.fl button.act{background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d}
+.cd{background:#0d182ed9;border:1px solid #d9b15f66;border-radius:14px;padding:14px;margin-bottom:11px}
 header{text-align:center}
-.crest{display:inline-block;padding:4px 12px;border-radius:99px;border:1px solid var(--gold);color:var(--gold2);font-size:11px;letter-spacing:.12em;font-weight:700;margin-bottom:7px;background:rgba(217,177,95,.12)}
-h1{font-family:Georgia,serif;font-size:clamp(24px,5vw,32px);color:var(--gold2)}
-.sub{color:var(--mut);font-size:13px;margin-top:4px}
-.day{padding:11px 12px;border-radius:11px;background:rgba(5,10,20,.62);border:1px solid rgba(255,255,255,.08);margin-bottom:8px}
-.day.today{border-color:var(--gold2);box-shadow:0 0 14px rgba(217,177,95,.25)}
-.day strong{display:block;color:var(--gold2);font-size:13px;margin-bottom:5px}
-.tags{display:flex;flex-wrap:wrap;gap:5px}
-.t{font-size:11px;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.08)}
-.fight{background:rgba(225,29,72,.35);border:1px solid #f43f5e}
-.pass{background:rgba(139,92,246,.3);border:1px solid #a78bfa}
-.site{background:rgba(217,119,6,.28);border:1px solid #fbbf24}
-.mge{background:rgba(234,179,8,.2);border:1px solid #facc15}
-.aoo{background:rgba(16,185,129,.22);border:1px solid #34d399}
-.ruin{background:rgba(14,165,233,.2);border:1px solid #38bdf8}
-.empty{color:var(--mut);font-size:13px;text-align:center}
-footer{text-align:center;font-size:12px;color:var(--mut)}
+h1{font:700 22px Georgia,serif;color:#f5d88c}
+.sub{color:#93a3bf;font-size:12px;margin-top:3px}
+.dy{padding:9px 10px;border-radius:10px;background:#050a14a6;border:1px solid #ffffff14;margin-bottom:7px}
+.dy.td{border-color:#f5d88c;box-shadow:0 0 12px #d9b15f44}
+.dy strong{display:block;color:#f5d88c;font-size:12px;margin-bottom:4px}
+.tg{display:flex;flex-wrap:wrap;gap:4px}
+.t{font-size:11px;padding:2px 7px;border-radius:6px;background:#ffffff14}
+.k{background:#e11d484d;border:1px solid #f43f5e}
+.o{background:#38bdf826;border:1px solid #38bdf888}
+footer{text-align:center;font-size:11px;color:#93a3bf}
 </style>
 </head>
 <body>
 <main class="w">
-<nav>
-<a href="index.html">Home</a>
-<a href="kvk.html">KvK</a>
-<a href="dkp.html">DKP</a>
-<a href="mge.html">MGE</a>
-<a href="aoo.html">AoO</a>
-<a class="act" href="calendar.html">Calendar</a>
-</nav>
-<header>
-<div class="crest">[T:MD] The Mighty Ducks</div>
-<h1>TIDES OF WAR CALENDAR</h1>
-<p class="sub">Kingdom #3173 • Upcoming Events (UTC)</p>
-</header>
-<div class="flt" id="flt">
-<button class="act" data-f="all">All</button>
-<button data-f="fight">Main Fights</button>
-<button data-f="pass">Pass / Sites</button>
-<button data-f="mge">MGE</button>
-<button data-f="aoo">AoO</button>
-<button data-f="ruin">Ruins / Altars</button>
-</div>
-<section class="card" id="list"></section>
+<nav><a href="index.html">Home</a><a href="kvk.html">KvK</a><a href="dkp.html">DKP</a><a href="mge.html">MGE</a><a href="aoo.html">AoO</a><a class="act" href="calendar.html">Calendar</a></nav>
+<header class="cd"><h1>TIDES OF WAR CALENDAR</h1><div class="sub">Kingdom #3173 • Upcoming Events (UTC)</div></header>
+<div class="fl" id="fl"><button class="act" data-f="all">All</button><button data-f="k">KvK</button><button data-f="o">Other Events</button></div>
+<section class="cd" id="ls"></section>
 <footer>Built for Kingdom #3173 • [T:MD] The Mighty Ducks</footer>
 </main>
 <script>
-const E=[
-["2026-12-21","Dec 21 (Mon)",[["Matchmaking",""]]],
-["2026-12-22","Dec 22 (Tue)",[["Matchmaking",""]]],
-["2026-12-23","Dec 23 (Wed)",[["AoO Registration","aoo"],["Matchmaking Reveal UTC 0",""],["Diplomacy",""]]],
-["2026-12-24","Dec 24 (Thu)",[["AoO Registration","aoo"],["Diplomacy",""]]],
-["2026-12-25","Dec 25 (Fri)",[["LK Opens • Power Scan","pass"],["AoO Registration","aoo"],["Pre-KvK Marauders",""],["Tide of Peace PvE - UTC 0",""]]],
-["2026-12-26","Dec 26 (Sat)",[["AoO Match","aoo"],["Pre-KvK Marauders",""],["Karuak (Easy) UTC 0",""],["Camps Capture UTC 12","site"]]],
-["2026-12-27","Dec 27 (Sun)",[["AoO Match","aoo"],["Pre-KvK Encampments",""]]],
-["2026-12-28","Dec 28 (Mon)",[["Lead MGE Training","mge"],["Pre-KvK Encampments",""],["RCF - Coalition 4+1 UTC 12","site"]]],
-["2026-12-29","Dec 29 (Tue)",[["Lead MGE Barbs","mge"],["Pre-KvK Training",""],["Tide of Spring Farming - UTC 0",""]]],
-["2026-12-30","Dec 30 (Wed)",[["Lead MGE Gathering","mge"],["Pre-KvK Training",""],["Ancient Ruins UTC 12","ruin"]]],
-["2026-12-31","Dec 31 (Thu)",[["Lead MGE Power","mge"]]],
-["2027-01-01","Jan 1 (Fri)",[["Lead MGE KE","mge"],["Ancient Ruins UTC 4","ruin"]]],
-["2027-01-02","Jan 2 (Sat)",[["Lead MGE Mix","mge"],["Tide of Unity PvP - UTC 0",""],["Ancient Ruins UTC 20","ruin"]]],
-["2027-01-03","Jan 3 (Sun)",[["1st MW available UTC 0",""],["Pass 4 (Z5) UTC 13","fight"]]],
-["2027-01-04","Jan 4 (Mon)",[["Ancient Ruins UTC 12","ruin"]]],
-["2027-01-05","Jan 5 (Tue)",[["Hierons Capture UTC 12","site"]]],
-["2027-01-06","Jan 6 (Wed)",[["AoO Registration","aoo"],["Tide of Steel PvP - UTC 0",""],["Ancient Ruins UTC 4","ruin"]]],
-["2027-01-07","Jan 7 (Thu)",[["AoO Registration","aoo"],["Sanctuary Capture UTC 12","site"],["Ancient Ruins UTC 20","ruin"]]],
-["2027-01-08","Jan 8 (Fri)",[["AoO Registration","aoo"]]],
-["2027-01-09","Jan 9 (Sat)",[["AoO Match","aoo"],["Karuak (Normal) UTC 0",""],["Forts lvl 12 UTC 0",""],["Ancient Ruins UTC 12","ruin"]]],
-["2027-01-10","Jan 10 (Sun)",[["AoO Match","aoo"],["Tide of Spring Farming - UTC 0",""]]],
-["2027-01-11","Jan 11 (Mon)",[["Cav MGE Training","mge"],["2nd MW available UTC 0",""],["Ancient Ruins UTC 4","ruin"],["Pass 5 (Free Z6) UTC 13","pass"]]],
-["2027-01-12","Jan 12 (Tue)",[["Cav MGE Barbs","mge"],["Ancient Ruins UTC 20","ruin"]]],
-["2027-01-13","Jan 13 (Wed)",[["Cav MGE Gathering","mge"],["3rd MW available UTC 0",""],["Pass 6 (Altars) UTC 13","pass"]]],
-["2027-01-14","Jan 14 (Thu)",[["Cav MGE Power","mge"],["Tide of Steel PvP - UTC 0",""],["Ancient Ruins UTC 12","ruin"]]],
-["2027-01-15","Jan 15 (Fri)",[["Cav MGE KE","mge"],["Altar of Darkness UTC 12","fight"]]],
-["2027-01-16","Jan 16 (Sat)",[["Cav MGE Mix","mge"],["Ancient Ruins UTC 4","ruin"],["Circles Capture UTC 12","site"]]],
-["2027-01-17","Jan 17 (Sun)",[["Ancient Ruins UTC 20","ruin"]]],
-["2027-01-18","Jan 18 (Mon)",[["Tide of Peace PvE - UTC 0",""],["Forts lvl 13 UTC 0",""]]],
-["2027-01-19","Jan 19 (Tue)",[["Altar of Darkness UTC 2","fight"],["Ancient Ruins UTC 12","ruin"]]],
-["2027-01-20","Jan 20 (Wed)",[["AoO Registration","aoo"]]],
-["2027-01-21","Jan 21 (Thu)",[["AoO Registration","aoo"],["Forts lvl 14 UTC 0",""],["Ancient Ruins UTC 4","ruin"]]],
-["2027-01-22","Jan 22 (Fri)",[["AoO Registration","aoo"],["Tide of Change PvP - UTC 0",""],["Altar of Darkness UTC 16","fight"],["Ancient Ruins UTC 20","ruin"]]],
-["2027-01-23","Jan 23 (Sat)",[["AoO Match","aoo"],["4th MW available UTC 0",""],["Pass 7 Clash UTC 13","fight"]]],
-["2027-01-24","Jan 24 (Sun)",[["AoO Match","aoo"],["Ancient Ruins UTC 12","ruin"]]],
-["2027-01-25","Jan 25 (Mon)",[["Inf MGE Training","mge"]]],
-["2027-01-26","Jan 26 (Tue)",[["Inf MGE Barbs","mge"],["Tide of Steel PvP - UTC 0",""],["Karuak (Hard) UTC 0",""],["Ancient Ruins UTC 4","ruin"],["Altar of Darkness UTC 6","ruin"],["Pass 8 (KL) UTC 13","pass"]]],
-["2027-01-27","Jan 27 (Wed)",[["Inf MGE Gathering","mge"],["Ancient Ruins UTC 20","ruin"]]],
-["2027-01-28","Jan 28 (Thu)",[["Inf MGE Power","mge"],["Battle of Peaks bundle UTC 0",""],["Ziggurat Capture UTC 12","site"]]],
-["2027-01-29","Jan 29 (Fri)",[["Inf MGE KE","mge"],["Ancient Ruins UTC 12","ruin"],["Altar of Darkness UTC 20","ruin"]]],
-["2027-01-30","Jan 30 (Sat)",[["Inf MGE Mix","mge"],["Tide of Change PvP - UTC 0",""]]],
-["2027-01-31","Jan 31 (Sun)",[["Ancient Ruins UTC 4","ruin"],["Pass 9 UTC 13","pass"]]],
-["2027-02-01","Feb 1 (Mon)",[["Karuak (Nightmare) UTC 0",""],["Ancient Ruins UTC 20","ruin"]]],
-["2027-02-02","Feb 2 (Tue)",[["Altar of Darkness UTC 10","ruin"]]],
-["2027-02-03","Feb 3 (Wed)",[["AoO Registration","aoo"],["Tide of Spring Farming - UTC 0",""],["Ancient Ruins UTC 12","ruin"]]],
-["2027-02-04","Feb 4 (Thu)",[["AoO Registration","aoo"]]],
-["2027-02-05","Feb 5 (Fri)",[["AoO Registration","aoo"],["Ancient Ruins UTC 4","ruin"]]],
-["2027-02-06","Feb 6 (Sat)",[["AoO Match","aoo"],["Forts lvl 15 UTC 0",""],["Altar of Darkness UTC 0","ruin"],["Ancient Ruins UTC 20","ruin"]]],
-["2027-02-07","Feb 7 (Sun)",[["AoO Match","aoo"],["Tide of Peace PvE - UTC 0",""]]],
-["2027-02-08","Feb 8 (Mon)",[["Arc MGE Training","mge"],["Ancient Ruins UTC 12","ruin"]]],
-["2027-02-09","Feb 9 (Tue)",[["Arc MGE Barbs","mge"],["Altar of Darkness UTC 14","ruin"]]],
-["2027-02-10","Feb 10 (Wed)",[["Arc MGE Gathering","mge"],["Ancient Ruins UTC 4","ruin"]]],
-["2027-02-11","Feb 11 (Thu)",[["Arc MGE Power","mge"],["Tide of Spring Farming - UTC 0",""],["Ancient Ruins UTC 20","ruin"]]],
-["2027-02-12","Feb 12 (Fri)",[["Arc MGE KE","mge"]]],
-["2027-02-13","Feb 13 (Sat)",[["Arc MGE Mix","mge"],["LK Ends","pass"]]]
-];
-const today=new Date().toISOString().slice(0,10);
-function draw(f){
-const out=E.filter(([iso])=>iso>=today).map(([iso,d,ev])=>{
-const m=ev.filter(x=>f==="all"||x[1]===f||(f==="pass"&&x[1]==="site"));
-const cls=iso===today?"day today":"day";
-const lbl=iso===today?d+" • TODAY":d;
-return m.length?'<div class="'+cls+'"><strong>'+lbl+'</strong><div class="tags">'+m.map(x=>'<span class="t '+x[1]+'">'+x[0]+'</span>').join("")+'</div></div>':"";
+const K={},O={},add=(m,d,a)=>d.forEach(x=>(m[x]=m[x]||[]).push(...a));
+add(K,["2026-12-28"],["RCF - Coalition 4+1 UTC 12","Pre-KvK Encampments"]);
+add(K,["2026-12-29"],["Pre-KvK Training","Tide of Spring Farming UTC 0"]);
+add(K,["2026-12-30"],["Pre-KvK Training","Ancient Ruins UTC 12"]);
+add(K,["2027-01-01"],["Ancient Ruins UTC 4"]);
+add(K,["2027-01-02"],["Tide of Unity PvP UTC 0","Ancient Ruins UTC 20"]);
+add(K,["2027-01-03"],["1st MW UTC 0","Pass 4 (Z5) UTC 13"]);
+add(K,["2027-01-04"],["Ancient Ruins UTC 12"]);
+add(K,["2027-01-05"],["Hierons Capture UTC 12"]);
+add(K,["2027-01-06"],["Tide of Steel PvP UTC 0","Ancient Ruins UTC 4"]);
+add(K,["2027-01-07"],["Sanctuary Capture UTC 12","Ancient Ruins UTC 20"]);
+add(K,["2027-01-09"],["Karuak (Normal) UTC 0","Forts lvl 12 UTC 0","Ancient Ruins UTC 12"]);
+add(K,["2027-01-10"],["Tide of Spring Farming UTC 0"]);
+add(K,["2027-01-11"],["2nd MW UTC 0","Ancient Ruins UTC 4","Pass 5 (Free Z6) UTC 13"]);
+add(K,["2027-01-12"],["Ancient Ruins UTC 20"]);
+add(K,["2027-01-13"],["3rd MW UTC 0","Pass 6 (Altars) UTC 13"]);
+add(K,["2027-01-14"],["Tide of Steel PvP UTC 0","Ancient Ruins UTC 12"]);
+add(K,["2027-01-15"],["Altar of Darkness UTC 12"]);
+add(K,["2027-01-16"],["Ancient Ruins UTC 4","Circles Capture UTC 12"]);
+add(K,["2027-01-17"],["Ancient Ruins UTC 20"]);
+add(K,["2027-01-18"],["Tide of Peace PvE UTC 0","Forts lvl 13 UTC 0"]);
+add(K,["2027-01-19"],["Altar of Darkness UTC 2","Ancient Ruins UTC 12"]);
+add(K,["2027-01-21"],["Forts lvl 14 UTC 0","Ancient Ruins UTC 4"]);
+add(K,["2027-01-22"],["Tide of Change PvP UTC 0","Altar of Darkness UTC 16","Ancient Ruins UTC 20"]);
+add(K,["2027-01-23"],["4th MW UTC 0","Pass 7 Clash UTC 13"]);
+add(K,["2027-01-24"],["Ancient Ruins UTC 12"]);
+add(K,["2027-01-26"],["Tide of Steel PvP UTC 0","Karuak (Hard) UTC 0","Ancient Ruins UTC 4","Altar of Darkness UTC 6","Pass 8 (KL) UTC 13"]);
+add(K,["2027-01-27"],["Ancient Ruins UTC 20"]);
+add(K,["2027-01-28"],["Battle of Peaks UTC 0","Ziggurat Capture UTC 12"]);
+add(K,["2027-01-29"],["Ancient Ruins UTC 12","Altar of Darkness UTC 20"]);
+add(K,["2027-01-30"],["Tide of Change PvP UTC 0"]);
+add(K,["2027-01-31"],["Ancient Ruins UTC 4","Pass 9 UTC 13"]);
+add(K,["2027-02-01"],["Karuak (Nightmare) UTC 0","Ancient Ruins UTC 20"]);
+add(K,["2027-02-02"],["Altar of Darkness UTC 10"]);
+add(K,["2027-02-03"],["Tide of Spring Farming UTC 0","Ancient Ruins UTC 12"]);
+add(K,["2027-02-05"],["Ancient Ruins UTC 4"]);
+add(K,["2027-02-06"],["Forts lvl 15 UTC 0","Altar of Darkness UTC 0","Ancient Ruins UTC 20"]);
+add(K,["2027-02-07"],["Tide of Peace PvE UTC 0"]);
+add(K,["2027-02-08"],["Ancient Ruins UTC 12"]);
+add(K,["2027-02-09"],["Altar of Darkness UTC 14"]);
+add(K,["2027-02-10"],["Ancient Ruins UTC 4"]);
+add(K,["2027-02-11"],["Tide of Spring Farming UTC 0","Ancient Ruins UTC 20"]);
+add(K,["2027-02-13"],["LK Ends"]);
+const rng=(s,e)=>{const a=[],c=new Date(s+"T00:00:00Z"),z=new Date(e+"T00:00:00Z");for(;c<=z;c.setUTCDate(c.getUTCDate()+1))a.push(c.toISOString().slice(0,10));return a;};
+add(O,rng("2026-12-28","2027-01-02"),["Archer MGE"]);
+add(O,rng("2026-12-29","2026-12-31"),["Wheel of Fortune (Archer)"]);
+add(O,rng("2026-12-30","2027-01-03"),["Golden Kingdom"]);
+add(O,rng("2027-01-02","2027-01-03"),["Bankrupt The Boutique","Champions of Olympia","More Than Gems"]);
+add(O,rng("2027-01-04","2027-01-07"),["Daily Gathering"]);
+add(O,rng("2027-01-04","2027-01-06"),["Armament, Reveal Thyself","Realm of Mystique"]);
+add(O,rng("2027-01-06","2027-01-08"),["AoO Registration"]);
+add(O,rng("2027-01-08","2027-01-10"),["Egg / Hammer Event"]);
+add(O,rng("2027-01-08","2027-01-09"),["Lord of War"]);
+add(O,rng("2027-01-09","2027-01-10"),["Ark of Osiris","Champions of Olympia"]);
+add(O,rng("2027-01-11","2027-01-16"),["Leadership MGE"]);
+add(O,rng("2027-01-11","2027-01-13"),["Ceroli Crisis"]);
+add(O,rng("2027-01-11","2027-01-12"),["Complete Plan"]);
+add(O,rng("2027-01-12","2027-01-14"),["Wheel of Fortune (Leadership)"]);
+add(O,rng("2027-01-13","2027-01-15"),["Golden Kingdom"]);
+add(O,rng("2027-01-16","2027-01-17"),["Strategic Reserve","Bankrupt The Boutique","Champions of Olympia"]);
+add(O,rng("2027-01-18","2027-01-20"),["Esmeralda's House"]);
+add(O,rng("2027-01-18","2027-01-19"),["Strategic Reserve","Realm of Mystique"]);
+add(O,rng("2027-01-20","2027-01-22"),["AoO Registration"]);
+add(O,rng("2027-01-22","2027-01-24"),["Egg / Hammer Event"]);
+add(O,rng("2027-01-22","2027-01-22"),["Game of Power"]);
+add(O,rng("2027-01-23","2027-01-24"),["Champions of Olympia"]);
+add(O,rng("2027-01-25","2027-01-30"),["Cavalry MGE"]);
+add(O,rng("2027-01-25","2027-01-28"),["Daily Gathering"]);
+add(O,rng("2027-01-25","2027-01-27"),["Ceroli Crisis"]);
+add(O,rng("2027-01-26","2027-01-28"),["Wheel of Fortune (Cavalry)"]);
+add(O,rng("2027-01-27","2027-01-29"),["Golden Kingdom"]);
+add(O,rng("2027-01-30","2027-01-31"),["Bankrupt The Boutique","Champions of Olympia","More Than Gems"]);
+add(O,rng("2027-02-01","2027-02-03"),["Armament, Reveal Thyself","Realm of Mystique"]);
+add(O,rng("2027-02-01","2027-02-02"),["Complete Plan"]);
+add(O,rng("2027-02-03","2027-02-05"),["AoO Registration"]);
+add(O,rng("2027-02-05","2027-02-07"),["Egg / Hammer Event"]);
+add(O,rng("2027-02-05","2027-02-05"),["Training Day"]);
+add(O,rng("2027-02-06","2027-02-07"),["Ark of Osiris","Champions of Olympia"]);
+add(O,rng("2027-02-08","2027-02-13"),["Infantry MGE"]);
+const DAYS=[...new Set([...Object.keys(K),...Object.keys(O)])].sort(),today=new Date().toISOString().slice(0,10);
+function dr(f){
+const out=DAYS.filter(d=>d>=today).map(d=>{
+const kv=f==="o"?[]:(K[d]||[]).map(t=>`<span class="t k">${t}</span>`);
+const ot=f==="k"?[]:(O[d]||[]).map(t=>`<span class="t o">${t}</span>`);
+const all=[...kv,...ot];if(!all.length)return"";
+const lbl=new Date(d+"T00:00:00Z").toUTCString().slice(0,11)+(d===today?" • TODAY":"");
+return`<div class="dy${d===today?" td":""}"><strong>${lbl}</strong><div class="tg">${all.join("")}</div></div>`;
 }).join("");
-document.getElementById("list").innerHTML=out||'<p class="empty">No upcoming events in this filter.</p>';
+document.getElementById("ls").innerHTML=out||"No upcoming events.";
 }
-document.querySelectorAll("#flt button").forEach(b=>b.onclick=()=>{
-document.querySelectorAll("#flt button").forEach(x=>x.classList.remove("act"));
-b.classList.add("act");
-draw(b.dataset.f);
-});
-draw("all");
+document.getElementById("fl").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#fl button").forEach(x=>x.classList.remove("act"));b.classList.add("act");dr(b.dataset.f);};
+dr("all");
 </script>
 </body>
 </html>
