@@ -27,9 +27,15 @@ h2{font-family:Georgia,serif;font-size:15px;color:var(--gold2);margin-bottom:4px
 .list{font-size:13px;line-height:1.45;color:var(--txt)}
 .cds{display:grid;gap:6px;margin-top:6px}
 .cd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(5,10,20,.62);border:1px solid rgba(217,177,95,.26)}
+.cd.war{background:linear-gradient(90deg,rgba(225,29,72,.32),rgba(127,29,29,.42));border:1px solid #fb7185;box-shadow:0 0 14px rgba(225,29,72,.45);animation:wp 1.8s ease-in-out infinite}
+@keyframes wp{0%,100%{box-shadow:0 0 10px rgba(225,29,72,.38)}50%{box-shadow:0 0 20px rgba(244,63,94,.78)}}
 .cdn{font-size:12px;font-weight:700;color:var(--txt)}
+.cd.war .cdn{color:#ffe4e6}
+.wtag{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:99px;background:#e11d48;color:#fff;font-size:9px;font-weight:800;letter-spacing:.05em;vertical-align:middle}
 .cds small{display:block;font-size:10px;color:var(--mut);font-weight:500}
+.cd.war small{color:#fecdd3}
 .cdt{font-size:12px;font-weight:800;color:var(--gold2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cd.war .cdt{color:#fff}
 footer{text-align:center;font-size:11px;color:var(--mut);margin-top:4px}
 </style>
 </head>
@@ -70,41 +76,27 @@ footer{text-align:center;font-size:11px;color:var(--mut);margin-top:4px}
 <footer>Built for Kingdom #3173 • [T:MD] The Mighty Ducks</footer>
 </main>
 <script>
-const dc = ["https", "://", "dis", "cord", ".", "gg", "/", "UGpjT2X2b"].join("");
-document.getElementById("dcBtn").href = dc;
-
-const EV = [
-  ["Shadow Legion", "2026-12-23T17:00:00Z", "Dec 23 • 17:00 UTC"],
-  ["LK Opens - Marauders Kill", "2026-12-25T00:00:00Z", "Dec 25 • 00:00 UTC"],
-  ["Crusader Camp Capture", "2026-12-26T12:00:00Z", "Dec 26 • 12:00 UTC"],
-  ["AoO Match", "2026-12-27T14:00:00Z", "Dec 27 • 14:00 UTC"],
-  ["Crusader Fort Capture", "2026-12-28T12:00:00Z", "Dec 28 • 12:00 UTC"]
-];
-
-const pad = n => String(n).padStart(2, "0");
-
+document.getElementById("dcBtn").href = ["https", "://", "dis", "cord", ".", "gg", "/", "UGpjT2X2b"].join("");
+const RUINS = ["2026-12-30T12","2027-01-01T04","2027-01-02T20","2027-01-04T12","2027-01-06T04","2027-01-07T20","2027-01-09T12","2027-01-11T04","2027-01-12T20","2027-01-14T12","2027-01-16T04","2027-01-17T20","2027-01-19T12","2027-01-21T04","2027-01-22T20","2027-01-24T12","2027-01-26T04","2027-01-27T20","2027-01-29T12","2027-01-31T04","2027-02-01T20","2027-02-03T12","2027-02-05T04","2027-02-06T20","2027-02-08T12","2027-02-10T04","2027-02-11T20"];
+const ALTARS = ["2027-01-15T12","2027-01-19T02","2027-01-22T16","2027-01-26T06","2027-01-29T20","2027-02-02T10","2027-02-06T00","2027-02-09T14"];
+const PASS4 = "2027-01-03T13";
+const p = n => String(n).padStart(2, "0");
+const ms = s => Date.parse(s + ":00:00Z");
+const fmt = s => s.slice(5, 10).replace("-", "/") + " • " + s.slice(11, 13) + ":00 UTC";
 function tick() {
   const now = Date.now();
-  const up = EV.map(e => [e[0], Date.parse(e[1]) - now, e[2]])
-    .filter(e => e[1] > 0)
-    .sort((a, b) => a[1] - b[1])
-    .slice(0, 3);
-  const box = document.getElementById("cds");
-  if (!up.length) {
-    box.innerHTML = '<div class="cd"><span class="cdn">No upcoming events</span><span class="cdt">00:00:00</span></div>';
-    return;
-  }
-  box.innerHTML = up.map(([name, diff, lbl]) => {
-    const s = Math.floor(diff / 1000);
-    const d = Math.floor(s / 86400);
-    const h = Math.floor((s % 86400) / 3600);
-    const m = Math.floor((s % 3600) / 60);
-    const sec = s % 60;
-    return '<div class="cd"><div class="cdn">' + name + '<small>' + lbl + '</small></div>' +
-      '<span class="cdt">' + d + 'd ' + pad(h) + ':' + pad(m) + ':' + pad(sec) + '</span></div>';
-  }).join("");
+  const nextR = RUINS.find(s => ms(s) > now);
+  const nextA = ALTARS.find(s => ms(s) > now);
+  const rows = [];
+  if (ms(PASS4) > now) rows.push(["⚔️ Pass 4 (Z5)", ms(PASS4) - now, fmt(PASS4), 1]);
+  if (nextR) rows.push(["Ancient Ruins", ms(nextR) - now, fmt(nextR), 0]);
+  if (nextA) rows.push(["Altar of Darkness", ms(nextA) - now, fmt(nextA), 0]);
+  rows.sort((a, b) => a[1] - b[1]);
+  document.getElementById("cds").innerHTML = rows.length ? rows.map(([n, diff, l, w]) => {
+    const s = Math.floor(diff / 1000), d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), sc = s % 60;
+    return '<div class="cd' + (w ? ' war' : '') + '"><div class="cdn">' + n + (w ? '<span class="wtag">WAR BEGINS</span>' : '') + '<small>' + l + '</small></div><span class="cdt">' + d + 'd ' + p(h) + ':' + p(m) + ':' + p(sc) + '</span></div>';
+  }).join("") : '<div class="cd"><span class="cdn">No upcoming events</span><span class="cdt">00:00:00</span></div>';
 }
-
 tick();
 setInterval(tick, 1000);
 </script>
