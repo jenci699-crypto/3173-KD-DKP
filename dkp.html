@@ -3,48 +3,92 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kingdom #3173 — MGE</title>
+<title>KD #3173 — DKP</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
 <meta name="theme-color" content="#070d19">
 <style>
-:root{--gold:#d9b15f;--gold2:#f5d88c;--txt:#eef2f9;--mut:#93a3bf;--card:rgba(13,24,46,.84)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;font-family:system-ui,-apple-system,sans-serif;color:var(--txt);background:radial-gradient(circle at 20% 0%,rgba(217,177,95,.18),transparent 42%),linear-gradient(160deg,#050a14,#0b162c 55%,#070d19);padding:18px 14px 36px;display:flex;justify-content:center}
+body{min-height:100vh;font:13px/1.4 system-ui,sans-serif;color:#eef2f9;background:linear-gradient(160deg,#050a14,#0b162c 55%,#070d19);padding:14px 11px 28px;display:flex;justify-content:center}
 .w{width:100%;max-width:740px}
-nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
-nav a{padding:6px 12px;border-radius:99px;border:1px solid rgba(217,177,95,.42);background:var(--card);color:var(--gold2);text-decoration:none;font-size:12px;font-weight:700}
-nav a.act,nav a:hover{background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d}
-header,.card{background:var(--card);border:1px solid rgba(217,177,95,.42);border-radius:18px;padding:22px;margin-bottom:14px;box-shadow:0 12px 34px rgba(0,0,0,.45);text-align:center}
-.crest{display:inline-block;padding:4px 12px;border-radius:99px;border:1px solid var(--gold);color:var(--gold2);font-size:11px;letter-spacing:.12em;font-weight:700;margin-bottom:8px;background:rgba(217,177,95,.12)}
-h1{font-family:Georgia,serif;font-size:clamp(24px,5vw,34px);color:var(--gold2)}
-.badge{display:inline-block;padding:7px 16px;border-radius:99px;background:rgba(16,185,129,.2);border:1px solid #10b981;color:#a7f3d0;font-size:14px;font-weight:700;margin-bottom:12px}
-p{color:var(--txt);font-size:15px;line-height:1.5}
-.sub{color:var(--gold2);font-size:14px;font-weight:600;margin-top:10px}
-footer{text-align:center;font-size:12px;color:var(--mut)}
+nav,.sg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px}
+.sg{justify-content:flex-start;margin:7px 0 0}
+nav a,.sg button{padding:6px 12px;border-radius:99px;border:1px solid #d9b15f66;background:#0d182ed9;color:#f5d88c;text-decoration:none;font:700 12px system-ui;cursor:pointer}
+nav a.act,nav a:hover,.sg button:hover{background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d}
+.cd{background:#0d182ed9;border:1px solid #d9b15f66;border-radius:14px;padding:14px;margin-bottom:10px}
+header{text-align:center}
+h1{font:700 22px Georgia,serif;color:#f5d88c}
+.sub,.st span{color:#93a3bf;font-size:11px}
+label{display:block;font:700 11px system-ui;color:#f5d88c;text-transform:uppercase;margin-bottom:4px}
+input{width:100%;padding:10px 11px;border-radius:9px;border:1px solid #d9b15f55;background:#050a14d0;color:#fff;font:600 15px system-ui}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:9px}
+.st{padding:10px;border-radius:10px;background:#050a14a6;border:1px solid #ffffff14}
+.st strong{display:block;font-size:16px;margin-top:2px}
+.pct{font:800 34px system-ui;color:#f5d88c}
+.bar{height:12px;border-radius:99px;background:#ffffff14;overflow:hidden;margin:8px 0 11px}
+.fill{height:100%;width:0;background:#e11d48;transition:width .2s}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btns button{flex:1 1 140px;padding:10px;border-radius:9px;border:1px solid #d9b15f;font:700 13px system-ui;cursor:pointer;background:transparent;color:#f5d88c}
+.btns .cp{background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d}
+.hide{display:none}
+footer{text-align:center;font-size:11px;color:#93a3bf}
 </style>
 </head>
 <body>
 <main class="w">
-<nav>
-<a href="index.html">Home</a>
-<a href="kvk.html">KvK</a>
-<a href="dkp.html">DKP</a>
-<a class="act" href="mge.html">MGE</a>
-<a href="aoo.html">AoO</a>
-<a href="calendar.html">Calendar</a>
-</nav>
-<header>
-<div class="crest">[T:MD] The Mighty Ducks</div>
-<h1>MIGHTIEST GOVERNOR (MGE)</h1>
-</header>
-<section class="card">
-<div class="badge">FREE MGE DURING KvK</div>
-<p>During KvK, MGE is completely free for all Kingdom #3173 governors. No point caps or fixed rankings apply.</p>
-<p class="sub">KvK (Tides of War): 2026/12/25 – 2027/02/13</p>
+<nav><a href="index.html">Home</a><a href="kvk.html">KvK</a><a class="act" href="dkp.html">DKP</a><a href="mge.html">MGE</a><a href="aoo.html">AoO</a><a href="calendar.html">Calendar</a></nav>
+<header class="cd"><h1>KvK DKP CALCULATOR</h1><div class="sub">Kingdom #3173 • Search by Name or Governor ID</div></header>
+<section class="cd"><label for="q">Find Player (Name or ID)</label><input id="q" placeholder="Start typing name or ID..." autocomplete="off"><div class="sub" id="ps">Loading players.csv...</div><div class="sg hide" id="sg"></div></section>
+<section class="cd gr">
+<div><label for="pw">Starting Power</label><input id="pw" inputmode="numeric" placeholder="60,000,000"></div>
+<div><label for="t4">T4 Kills (×4)</label><input id="t4" inputmode="numeric" placeholder="0"></div>
+<div><label for="t5">T5 Kills (×10)</label><input id="t5" inputmode="numeric" placeholder="0"></div>
+<div><label for="dd">Dead Troops (×15)</label><input id="dd" inputmode="numeric" placeholder="0"></div>
+</section>
+<section class="cd">
+<div class="pct" id="pct">0.0%</div>
+<div class="bar"><div class="fill" id="fl"></div></div>
+<div class="gr">
+<div class="st"><span>Required DKP (Power × 0.8)</span><strong id="rq">0</strong></div>
+<div class="st"><span>Current DKP</span><strong id="cr">0</strong></div>
+<div class="st"><span id="dl">Remaining Needed</span><strong id="df">0</strong></div>
+</div>
+<div class="btns"><button class="cp" id="cp" type="button">Copy for Discord</button><button id="rs" type="button">Reset</button></div>
 </section>
 <footer>Built for Kingdom #3173 • [T:MD] The Mighty Ducks</footer>
 </main>
+<script>
+const $=i=>document.getElementById(i),fm=n=>Math.round(n).toLocaleString("en-US"),nm=v=>Number(String(v).replace(/[^\d]/g,""))||0;
+const nr=s=>String(s||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/ø/gi,"o").toLowerCase();
+let P=[],sel="",sm="";
+function up(){
+const pw=nm($("pw").value),t4=nm($("t4").value),t5=nm($("t5").value),dd=nm($("dd").value);
+const rq=pw*0.8,cr=t4*4+t5*10+dd*15,pc=rq>0?cr/rq*100:0,rm=rq-cr;
+$("pct").textContent=pc.toFixed(1)+"%";$("fl").style.width=Math.min(pc,100)+"%";
+$("fl").style.background=pc>=100?"#10b981":pc>=80?"#f59e0b":"#e11d48";
+$("rq").textContent=fm(rq);$("cr").textContent=fm(cr);
+$("dl").textContent=rm>=0?"Remaining Needed":"Surplus DKP";$("df").textContent=fm(Math.abs(rm));
+sm="[KD 3173] "+(sel?sel+" | ":"")+"DKP: "+fm(cr)+" / "+fm(rq)+" ("+pc.toFixed(1)+"%)";
+}
+["pw","t4","t5","dd"].forEach(i=>$(i).oninput=e=>{const v=e.target.value.replace(/[^\d]/g,"");e.target.value=v?fm(Number(v)):"";if(i==="pw")sel="";up();});
+$("rs").onclick=()=>{sel="";$("q").value="";$("sg").classList.add("hide");["pw","t4","t5","dd"].forEach(i=>$(i).value="");up();};
+$("cp").onclick=async()=>{try{await navigator.clipboard.writeText(sm);$("cp").textContent="Copied!";setTimeout(()=>$("cp").textContent="Copy for Discord",1400);}catch{}};
+fetch("players.csv?t="+Date.now()).then(r=>r.ok?r.text():"").then(tx=>{
+if(!tx){$("ps").textContent="Upload players.csv to enable search.";return;}
+const sp=l=>l.split(/[,;\t]/).map(x=>x.replace(/^"|"$/g,"").trim());
+const ls=tx.split(/\r?\n/).filter(Boolean);
+P=ls.slice(/power|username|character/i.test(ls[0])?1:0).map(sp).filter(c=>c[1]&&nm(c[2])>0).map(c=>[c[0]||"",c[1],nm(c[2]),nr(c[1])]);
+$("ps").textContent=P.length+" players loaded.";
+}).catch(()=>{$("ps").textContent="Could not load players.csv.";});
+$("q").oninput=e=>{
+const q=nr(e.target.value.trim()),sg=$("sg");
+if(!q||!P.length){sg.classList.add("hide");return;}
+const ms=P.filter(x=>x[0].toLowerCase().includes(q)||x[3].includes(q)).sort((a,b)=>(b[3].startsWith(q)?1:0)-(a[3].startsWith(q)?1:0)).slice(0,12);
+sg.classList.toggle("hide",!ms.length);
+sg.innerHTML="";
+ms.forEach(([id,n,pw])=>{const b=document.createElement("button");b.type="button";b.textContent=n+(id?" ("+id+")":"");b.onclick=()=>{sel=n+" ("+id+")";$("q").value=n;$("pw").value=fm(pw);sg.classList.add("hide");up();};sg.appendChild(b);});
+};
+up();
+</script>
 </body>
 </html>
