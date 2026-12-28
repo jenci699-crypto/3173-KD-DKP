@@ -12,8 +12,9 @@
 body{min-height:100vh;font:13px/1.4 system-ui,sans-serif;color:#eef2f9;background:linear-gradient(160deg,#050a14,#0b162c 55%,#070d19);padding:14px 11px 28px;display:flex;justify-content:center}
 .w{width:100%;max-width:740px}
 nav,.fl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:11px}
-nav a,.fl button{padding:6px 12px;border-radius:99px;border:1px solid #d9b15f66;background:#0d182ed9;color:#f5d88c;text-decoration:none;font:700 12px system-ui;cursor:pointer}
-nav a.act,.fl button.act{background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d}
+nav a,.fl button,.gc{padding:6px 12px;border-radius:99px;border:1px solid #d9b15f66;background:#0d182ed9;color:#f5d88c;text-decoration:none;font:700 12px system-ui;cursor:pointer}
+nav a.act,.fl button.act,.gc{background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d}
+.gc{margin-top:9px;padding:8px 14px}
 .cd{background:#0d182ed9;border:1px solid #d9b15f66;border-radius:14px;padding:14px;margin-bottom:11px}
 header{text-align:center}
 h1{font:700 22px Georgia,serif;color:#f5d88c}
@@ -31,7 +32,7 @@ footer{text-align:center;font-size:11px;color:#93a3bf}
 <body>
 <main class="w">
 <nav><a href="index.html">Home</a><a href="kvk.html">KvK</a><a href="dkp.html">DKP</a><a href="mge.html">MGE</a><a href="aoo.html">AoO</a><a class="act" href="calendar.html">Calendar</a></nav>
-<header class="cd"><h1>TIDES OF WAR CALENDAR</h1><div class="sub">Kingdom #3173 • Upcoming Events (UTC)</div></header>
+<header class="cd"><h1>TIDES OF WAR CALENDAR</h1><div class="sub">Kingdom #3173 • Upcoming Events (UTC)</div><button class="gc" id="gc" type="button">Add to Google Calendar (.ics)</button></header>
 <div class="fl" id="fl"><button class="act" data-f="all">All</button><button data-f="k">KvK</button><button data-f="o">Other Events</button></div>
 <section class="cd" id="ls"></section>
 <footer>Built for Kingdom #3173 • [T:MD] The Mighty Ducks</footer>
@@ -117,7 +118,10 @@ add(O,rng("2027-02-05","2027-02-05"),["Training Day"]);
 add(O,rng("2027-02-06","2027-02-07"),["Ark of Osiris","Champions of Olympia"]);
 add(O,rng("2027-02-08","2027-02-13"),["Infantry MGE"]);
 const DAYS=[...new Set([...Object.keys(K),...Object.keys(O)])].sort(),today=new Date().toISOString().slice(0,10);
+let cur="all";
+const items=d=>[...(cur==="o"?[]:K[d]||[]),...(cur==="k"?[]:O[d]||[])];
 function dr(f){
+cur=f;
 const out=DAYS.filter(d=>d>=today).map(d=>{
 const kv=f==="o"?[]:(K[d]||[]).map(t=>`<span class="t k">${t}</span>`);
 const ot=f==="k"?[]:(O[d]||[]).map(t=>`<span class="t o">${t}</span>`);
@@ -127,6 +131,19 @@ return`<div class="dy${d===today?" td":""}"><strong>${lbl}</strong><div class="t
 }).join("");
 document.getElementById("ls").innerHTML=out||"No upcoming events.";
 }
+document.getElementById("gc").onclick=()=>{
+const p=n=>String(n).padStart(2,"0"),L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//KD3173//Calendar//EN"];
+let i=0;
+DAYS.filter(d=>d>=today).forEach(d=>items(d).forEach(t=>{
+const m=t.match(/UTC (\d{1,2})$/),y=d.replace(/-/g,"");
+L.push("BEGIN:VEVENT","UID:kd3173-"+(++i)+"@3173");
+if(m){const h=+m[1],s=new Date(d+"T"+p(h)+":00:00Z"),e=new Date(s.getTime()+36e5);L.push("DTSTART:"+s.toISOString().replace(/[-:]/g,"").slice(0,15)+"Z","DTEND:"+e.toISOString().replace(/[-:]/g,"").slice(0,15)+"Z");}
+else{const e=new Date(d+"T00:00:00Z");e.setUTCDate(e.getUTCDate()+1);L.push("DTSTART;VALUE=DATE:"+y,"DTEND;VALUE=DATE:"+e.toISOString().slice(0,10).replace(/-/g,""));}
+L.push("SUMMARY:[KD 3173] "+t,"END:VEVENT");
+}));
+L.push("END:VCALENDAR");
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([L.join("\r\n")],{type:"text/calendar"}));a.download="kd3173-"+cur+".ics";a.click();
+};
 document.getElementById("fl").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#fl button").forEach(x=>x.classList.remove("act"));b.classList.add("act");dr(b.dataset.f);};
 dr("all");
 </script>
