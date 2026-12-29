@@ -7,14 +7,23 @@ jobs:
   notify:
     runs-on: ubuntu-latest
     steps:
+      - name: Restore sent log
+        uses: actions/cache@v4
+        with:
+          path: sent.json
+          key: kd3173-sent-${{ github.run_id }}
+          restore-keys: kd3173-sent-
       - name: Send Discord reminders
         env:
           WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         run: |
           node -e '
+          const fs = require("fs");
+          const sent = fs.existsSync("sent.json") ? JSON.parse(fs.readFileSync("sent.json", "utf8")) : {};
           const KVK = [
             ["2026-12-28T12:00:00Z", "RCF - Coalition 4+1"],
             ["2026-12-29T00:00:00Z", "Pre-KvK Training / Tide of Spring Farming"],
+            ["2026-12-29T12:00:00Z", "Ancient Ruins"],
             ["2026-12-30T12:00:00Z", "Ancient Ruins"],
             ["2027-01-01T04:00:00Z", "Ancient Ruins"],
             ["2027-01-02T00:00:00Z", "Tide of Unity PvP"],
@@ -121,12 +130,15 @@ jobs:
           });
           (async () => {
             for (const [iso, name] of KVK) {
+              const key = iso + "|" + name;
               const diff = Date.parse(iso) - ms;
-              if (diff > 50 * 60000 && diff <= 60 * 60000) {
-                await send("**[KD 3173 KvK]** " + name + " starts in ~1 hour (" + iso.replace("T", " ").slice(0, 16) + " UTC)");
+              if (!sent[key] && diff > 25 * 60000 && diff <= 75 * 60000) {
+                await send("**[KD 3173 KvK]** " + name + " starts soon (" + iso.replace("T", " ").slice(0, 16) + " UTC)");
+                sent[key] = 1;
               }
             }
-            if (now.getUTCDay() === 1 && now.getUTCHours() === 0 && now.getUTCMinutes() < 10) {
+            const wk = "weekly|" + now.toISOString().slice(0, 10);
+            if (!sent[wk] && now.getUTCDay() === 1 && now.getUTCHours() === 0) {
               const wEnd = ms + 7 * 86400000;
               const sDay = now.toISOString().slice(0, 10);
               const eDay = new Date(wEnd - 86400000).toISOString().slice(0, 10);
@@ -136,6 +148,8 @@ jobs:
                 .map(([s, e, n]) => "• " + s.slice(5) + (s === e ? "" : " → " + e.slice(5)) + " — " + n);
               const lines = ["**[KD 3173] Weekly Overview (" + sDay + " → " + eDay + ", UTC)**", "**KvK Events:**", ...(k.length ? k : ["• None"]), "**Other Events:**", ...(o.length ? o : ["• None"])];
               await send(lines.join("\n").slice(0, 1940));
+              sent[wk] = 1;
             }
+            fs.writeFileSync("sent.json", JSON.stringify(sent));
           })();
           '
