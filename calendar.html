@@ -15,6 +15,7 @@ nav,.fl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom
 nav a,.fl button,.gc{padding:6px 12px;border-radius:99px;border:1px solid #d9b15f66;background:#0d182ed9;color:#f5d88c;text-decoration:none;font:700 12px system-ui;cursor:pointer}
 nav a.act,.fl button.act,.gc{background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d}
 .gc{margin-top:9px;padding:8px 14px}
+.hn{color:#93a3bf;font-size:11px;margin-top:5px}
 .cd{background:#0d182ed9;border:1px solid #d9b15f66;border-radius:14px;padding:14px;margin-bottom:11px}
 header{text-align:center}
 h1{font:700 22px Georgia,serif;color:#f5d88c}
@@ -32,54 +33,45 @@ footer{text-align:center;font-size:11px;color:#93a3bf}
 <body>
 <main class="w">
 <nav><a href="index.html">Home</a><a href="kvk.html">KvK</a><a href="dkp.html">DKP</a><a href="mge.html">MGE</a><a href="aoo.html">AoO</a><a class="act" href="calendar.html">Calendar</a></nav>
-<header class="cd"><h1>TIDES OF WAR CALENDAR</h1><div class="sub">Kingdom #3173 • Upcoming Events (UTC)</div><button class="gc" id="gc" type="button">Add to Google Calendar (.ics)</button></header>
+<header class="cd"><h1>TIDES OF WAR CALENDAR</h1><div class="sub">Kingdom #3173 • Upcoming Events (UTC)</div><button class="gc" id="gc" type="button">Add to Google Calendar (.ics)</button><div class="hn">For all events at once: Google Calendar → Settings → Import &amp; export</div></header>
 <div class="fl" id="fl"><button class="act" data-f="all">All</button><button data-f="k">KvK</button><button data-f="o">Other Events</button></div>
 <section class="cd" id="ls"></section>
 <footer>Built for Kingdom #3173 • [T:MD] The Mighty Ducks</footer>
 </main>
 <script>
 const K={},O={},add=(m,d,a)=>d.forEach(x=>(m[x]=m[x]||[]).push(...a));
+const R=["2026-12-29T12","2026-12-31T04","2027-01-01T20","2027-01-03T12","2027-01-05T04","2027-01-06T20","2027-01-08T12","2027-01-10T04","2027-01-11T20","2027-01-13T12","2027-01-15T04","2027-01-16T20","2027-01-18T12","2027-01-20T04","2027-01-21T20","2027-01-23T12","2027-01-25T04","2027-01-26T20","2027-01-28T12","2027-01-30T04","2027-01-31T20","2027-02-02T12","2027-02-04T04","2027-02-05T20","2027-02-07T12","2027-02-09T04","2027-02-10T20","2027-02-12T12"];
+const A=["2027-01-13T12","2027-01-17T02","2027-01-20T16","2027-01-24T06","2027-01-27T20","2027-01-31T10","2027-02-04T00","2027-02-07T14","2027-02-11T04"];
+R.forEach(s=>add(K,[s.slice(0,10)],["Ancient Ruins UTC "+(+s.slice(11))]));
+A.forEach(s=>add(K,[s.slice(0,10)],["Altar of Darkness UTC "+(+s.slice(11))]));
 add(K,["2026-12-28"],["RCF - Coalition 4+1 UTC 12","Pre-KvK Encampments"]);
 add(K,["2026-12-29"],["Pre-KvK Training","Tide of Spring Farming UTC 0"]);
-add(K,["2026-12-30"],["Pre-KvK Training","Ancient Ruins UTC 12"]);
-add(K,["2027-01-01"],["Ancient Ruins UTC 4"]);
-add(K,["2027-01-02"],["Tide of Unity PvP UTC 0","Ancient Ruins UTC 20"]);
-add(K,["2027-01-03"],["1st MW UTC 0","Pass 4 (Z5) UTC 13"]);
-add(K,["2027-01-04"],["Ancient Ruins UTC 12"]);
+add(K,["2026-12-30"],["Pre-KvK Training"]);
+add(K,["2027-01-02"],["Tide of Unity PvP UTC 0","1st MW UTC 0"]);
+add(K,["2027-01-03"],["Pass 4 (Z5) UTC 13"]);
 add(K,["2027-01-05"],["Hierons Capture UTC 12"]);
-add(K,["2027-01-06"],["Tide of Steel PvP UTC 0","Ancient Ruins UTC 4"]);
-add(K,["2027-01-07"],["Sanctuary Capture UTC 12","Ancient Ruins UTC 20"]);
-add(K,["2027-01-09"],["Karuak (Normal) UTC 0","Forts lvl 12 UTC 0","Ancient Ruins UTC 12"]);
-add(K,["2027-01-10"],["Tide of Spring Farming UTC 0"]);
-add(K,["2027-01-11"],["2nd MW UTC 0","Ancient Ruins UTC 4","Pass 5 (Free Z6) UTC 13"]);
-add(K,["2027-01-12"],["Ancient Ruins UTC 20"]);
-add(K,["2027-01-13"],["3rd MW UTC 0","Pass 6 (Altars) UTC 13"]);
-add(K,["2027-01-14"],["Tide of Steel PvP UTC 0","Ancient Ruins UTC 12"]);
-add(K,["2027-01-15"],["Altar of Darkness UTC 12"]);
-add(K,["2027-01-16"],["Ancient Ruins UTC 4","Circles Capture UTC 12"]);
-add(K,["2027-01-17"],["Ancient Ruins UTC 20"]);
+add(K,["2027-01-06"],["Tide of Steel PvP UTC 0"]);
+add(K,["2027-01-07"],["Sanctuary Capture UTC 12"]);
+add(K,["2027-01-08"],["Karuak (Normal) UTC 0"]);
+add(K,["2027-01-09"],["Forts lvl 12 UTC 0"]);
+add(K,["2027-01-10"],["Tide of Spring Farming UTC 0","2nd MW UTC 0"]);
+add(K,["2027-01-11"],["3rd MW UTC 0","Pass 5 (Free Z6) UTC 13"]);
+add(K,["2027-01-13"],["Pass 6 (Altars) UTC 13"]);
+add(K,["2027-01-14"],["Tide of Steel PvP UTC 0"]);
+add(K,["2027-01-16"],["Circles Capture UTC 12"]);
 add(K,["2027-01-18"],["Tide of Peace PvE UTC 0","Forts lvl 13 UTC 0"]);
-add(K,["2027-01-19"],["Altar of Darkness UTC 2","Ancient Ruins UTC 12"]);
-add(K,["2027-01-21"],["Forts lvl 14 UTC 0","Ancient Ruins UTC 4"]);
-add(K,["2027-01-22"],["Tide of Change PvP UTC 0","Altar of Darkness UTC 16","Ancient Ruins UTC 20"]);
-add(K,["2027-01-23"],["4th MW UTC 0","Pass 7 Clash UTC 13"]);
-add(K,["2027-01-24"],["Ancient Ruins UTC 12"]);
-add(K,["2027-01-26"],["Tide of Steel PvP UTC 0","Karuak (Hard) UTC 0","Ancient Ruins UTC 4","Altar of Darkness UTC 6","Pass 8 (KL) UTC 13"]);
-add(K,["2027-01-27"],["Ancient Ruins UTC 20"]);
-add(K,["2027-01-28"],["Battle of Peaks UTC 0","Ziggurat Capture UTC 12"]);
-add(K,["2027-01-29"],["Ancient Ruins UTC 12","Altar of Darkness UTC 20"]);
-add(K,["2027-01-30"],["Tide of Change PvP UTC 0"]);
-add(K,["2027-01-31"],["Ancient Ruins UTC 4","Pass 9 UTC 13"]);
-add(K,["2027-02-01"],["Karuak (Nightmare) UTC 0","Ancient Ruins UTC 20"]);
-add(K,["2027-02-02"],["Altar of Darkness UTC 10"]);
-add(K,["2027-02-03"],["Tide of Spring Farming UTC 0","Ancient Ruins UTC 12"]);
-add(K,["2027-02-05"],["Ancient Ruins UTC 4"]);
-add(K,["2027-02-06"],["Forts lvl 15 UTC 0","Altar of Darkness UTC 0","Ancient Ruins UTC 20"]);
+add(K,["2027-01-21"],["Forts lvl 14 UTC 0","4th MW UTC 0"]);
+add(K,["2027-01-22"],["Tide of Change PvP UTC 0"]);
+add(K,["2027-01-23"],["Karuak (Hard) UTC 0","Pass 7 Clash UTC 13"]);
+add(K,["2027-01-25"],["BoP UTC 0"]);
+add(K,["2027-01-26"],["Tide of Steel PvP UTC 0","Pass 8 (KL) UTC 13"]);
+add(K,["2027-01-28"],["Ziggurat Capture UTC 12"]);
+add(K,["2027-01-30"],["Tide of Change PvP UTC 0","Karuak (Nightmare) UTC 0"]);
+add(K,["2027-01-31"],["Pass 9 UTC 13"]);
+add(K,["2027-02-03"],["Tide of Spring Farming UTC 0"]);
+add(K,["2027-02-06"],["Forts lvl 15 UTC 0"]);
 add(K,["2027-02-07"],["Tide of Peace PvE UTC 0"]);
-add(K,["2027-02-08"],["Ancient Ruins UTC 12"]);
-add(K,["2027-02-09"],["Altar of Darkness UTC 14"]);
-add(K,["2027-02-10"],["Ancient Ruins UTC 4"]);
-add(K,["2027-02-11"],["Tide of Spring Farming UTC 0","Ancient Ruins UTC 20"]);
+add(K,["2027-02-11"],["Tide of Spring Farming UTC 0"]);
 add(K,["2027-02-13"],["LK Ends"]);
 const rng=(s,e)=>{const a=[],c=new Date(s+"T00:00:00Z"),z=new Date(e+"T00:00:00Z");for(;c<=z;c.setUTCDate(c.getUTCDate()+1))a.push(c.toISOString().slice(0,10));return a;};
 add(O,rng("2026-12-28","2027-01-02"),["Archer MGE"]);
@@ -132,17 +124,19 @@ return`<div class="dy${d===today?" td":""}"><strong>${lbl}</strong><div class="t
 document.getElementById("ls").innerHTML=out||"No upcoming events.";
 }
 document.getElementById("gc").onclick=()=>{
-const p=n=>String(n).padStart(2,"0"),L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//KD3173//Calendar//EN"];
+const p=n=>String(n).padStart(2,"0"),stamp=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
+const esc=s=>s.replace(/([,;\\])/g,"\\$1");
+const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//KD3173//TidesOfWar//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:KD 3173 Events"];
 let i=0;
 DAYS.filter(d=>d>=today).forEach(d=>items(d).forEach(t=>{
 const m=t.match(/UTC (\d{1,2})$/),y=d.replace(/-/g,"");
-L.push("BEGIN:VEVENT","UID:kd3173-"+(++i)+"@3173");
+L.push("BEGIN:VEVENT","UID:kd3173-"+y+"-"+(++i)+"@kd3173.local","DTSTAMP:"+stamp,"SEQUENCE:0");
 if(m){const h=+m[1],s=new Date(d+"T"+p(h)+":00:00Z"),e=new Date(s.getTime()+36e5);L.push("DTSTART:"+s.toISOString().replace(/[-:]/g,"").slice(0,15)+"Z","DTEND:"+e.toISOString().replace(/[-:]/g,"").slice(0,15)+"Z");}
 else{const e=new Date(d+"T00:00:00Z");e.setUTCDate(e.getUTCDate()+1);L.push("DTSTART;VALUE=DATE:"+y,"DTEND;VALUE=DATE:"+e.toISOString().slice(0,10).replace(/-/g,""));}
-L.push("SUMMARY:[KD 3173] "+t,"END:VEVENT");
+L.push("SUMMARY:"+esc("[KD 3173] "+t),"END:VEVENT");
 }));
-L.push("END:VCALENDAR");
-const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([L.join("\r\n")],{type:"text/calendar"}));a.download="kd3173-"+cur+".ics";a.click();
+L.push("END:VCALENDAR","");
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([L.join("\r\n")],{type:"text/calendar;charset=utf-8"}));a.download="kd3173-"+cur+".ics";a.click();
 };
 document.getElementById("fl").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#fl button").forEach(x=>x.classList.remove("act"));b.classList.add("act");dr(b.dataset.f);};
 dr("all");
