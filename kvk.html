@@ -5,107 +5,94 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kingdom #3173 — KvK</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/jpeg" href="icon.jpg">
+<link rel="apple-touch-icon" href="icon.jpg">
 <meta name="theme-color" content="#070d19">
 <style>
-:root{--gold:#d9b15f;--gold2:#f5d88c;--txt:#eef2f9;--mut:#93a3bf;--card:rgba(13,24,46,.84)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;font-family:system-ui,-apple-system,sans-serif;color:var(--txt);background:radial-gradient(circle at 20% 0%,rgba(217,177,95,.18),transparent 42%),linear-gradient(160deg,#050a14,#0b162c 55%,#070d19);padding:18px 14px 36px;display:flex;justify-content:center}
+body{min-height:100vh;font:13px/1.45 system-ui,sans-serif;color:#eef2f9;background:radial-gradient(circle at 20% 0%,#d9b15f2e,transparent 42%),linear-gradient(160deg,#050a14,#0b162c 55%,#070d19);padding:14px 12px 28px;display:flex;justify-content:center}
 .w{width:100%;max-width:740px}
-nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
-nav a{padding:6px 12px;border-radius:99px;border:1px solid rgba(217,177,95,.42);background:var(--card);color:var(--gold2);text-decoration:none;font-size:12px;font-weight:700}
-nav a.act,nav a:hover{background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d}
-header,.card{background:var(--card);border:1px solid rgba(217,177,95,.42);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 12px 34px rgba(0,0,0,.45)}
-header{text-align:center}
-.crest{display:inline-block;padding:4px 12px;border-radius:99px;border:1px solid var(--gold);color:var(--gold2);font-size:11px;letter-spacing:.12em;font-weight:700;margin-bottom:7px;background:rgba(217,177,95,.12)}
-h1{font-family:Georgia,serif;font-size:clamp(24px,5vw,32px);color:var(--gold2)}
-.sub{color:var(--mut);font-size:13px;margin-top:4px}
-.camps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-.camp{padding:14px;border-radius:14px;background:rgba(5,10,20,.65);border:1px solid rgba(255,255,255,.1)}
-.camp.fire{border-color:rgba(244,63,94,.65)}
-.camp.water{border-color:rgba(56,189,248,.55)}
-.camp.wind{border-color:rgba(250,204,21,.55)}
-.camp.earth{border-color:rgba(167,139,250,.55)}
-.camp h2{font-family:Georgia,serif;font-size:15px;color:var(--gold2);margin-bottom:9px;display:flex;justify-content:space-between;align-items:center}
-.camp h2 span{font-family:system-ui,sans-serif;font-size:11px;color:var(--mut)}
-.kds{display:flex;flex-wrap:wrap;gap:6px}
-.kd{padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);font-size:13px;font-weight:700}
-.kd.me{background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d;border-color:var(--gold2)}
-.dl{display:block;width:100%;margin-top:14px;padding:12px;border-radius:11px;border:1px solid var(--gold);background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d;font-weight:800;font-size:14px;cursor:pointer}
-footer{text-align:center;font-size:12px;color:var(--mut)}
+nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px}
+nav a,.bk{padding:6px 12px;border-radius:99px;border:1px solid #d9b15f6b;background:#0d182ed6;color:#f5d88c;text-decoration:none;font:700 12px system-ui;cursor:pointer}
+nav a.act,nav a:hover,.bk:hover{background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d}
+.cd{background:#0d182ed6;border:1px solid #d9b15f6b;border-radius:16px;padding:18px;margin-bottom:12px;box-shadow:0 10px 28px #00000066}
+header,.win{text-align:center}
+.cr{display:inline-block;padding:3px 11px;border-radius:99px;border:1px solid #d9b15f;color:#f5d88c;font:700 11px system-ui;background:#d9b15f1f;margin-bottom:7px}
+h1{font:700 clamp(22px,5vw,31px) Georgia,serif;color:#f5d88c;margin-bottom:5px}
+h2{font:700 17px Georgia,serif;color:#f5d88c;margin-bottom:6px}
+.sub{color:#93a3bf;font-size:12px}
+.win{background:linear-gradient(135deg,#e11d482e,#0d182ee8 52%,#d9b15f29);border-color:#f5d88c}
+.bn{display:inline-block;margin-top:9px;padding:4px 12px;border-radius:99px;background:#e11d4840;border:1px solid #fb7185;color:#ffe4e6;font:800 12px system-ui}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.tile{padding:15px 12px;border-radius:14px;background:#050a14b3;border:1px solid #d9b15f66;color:#f5d88c;text-align:center;font:700 14px Georgia,serif;cursor:pointer}
+.tile small{display:block;color:#93a3bf;font:500 11px system-ui;margin-top:4px}
+.tile:hover{background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d}
+.tile:hover small{color:#09101d}
+.bk{margin-bottom:10px;display:inline-block}
+.cmp{padding:12px;border-radius:12px;background:#050a14b3;border:1px solid #d9b15f55;margin-top:9px}
+.cmp.f{border-color:#f43f5e88}.cmp.wa{border-color:#38bdf888}.cmp.wi{border-color:#facc1588}.cmp.e{border-color:#94a3b888}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font:700 14px Georgia,serif;color:#f5d88c}
+.ch span{font:600 11px system-ui;color:#93a3bf}
+.ks{display:flex;flex-wrap:wrap;gap:6px}
+.k{padding:4px 10px;border-radius:8px;background:#ffffff12;font:700 12px system-ui}
+.k.me{background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d}
+.hide{display:none}
+footer{text-align:center;font-size:11px;color:#93a3bf;margin-top:4px}
 </style>
 </head>
 <body>
 <main class="w">
-<nav>
-<a href="index.html">Home</a>
-<a class="act" href="kvk.html">KvK</a>
-<a href="dkp.html">DKP</a>
-<a href="mge.html">MGE</a>
-<a href="aoo.html">AoO</a>
-<a href="calendar.html">Calendar</a>
-</nav>
-<header>
-<div class="crest">[T:MD] The Mighty Ducks</div>
-<h1>TIDES OF WAR — KvK MAP</h1>
-<p class="sub">Kingdom #3173 • 4 Camps • 2026/12/25 – 2027/02/13</p>
+<nav><a href="index.html">Home</a><a class="act" href="kvk.html">KvK</a><a href="dkp.html">DKP</a><a href="mge.html">MGE</a><a href="aoo.html">AoO</a><a href="calendar.html">Calendar</a></nav>
+<header class="cd">
+<div class="cr">[T:MD] The Mighty Ducks</div>
+<h1>TIDES OF WAR — KvK</h1>
+<div class="sub">Kingdom #3173 • 4 Camps • 2026/12/25 - 2027/02/13</div>
 </header>
-<section class="card">
-<div class="camps" id="camps"></div>
-<button class="dl" id="dlBtn" type="button">Download Camps Image (PNG)</button>
+<div id="main">
+<section class="cd win">
+<div class="cr">Pre-KvK Champions • #1 Place</div>
+<h2>Congratulations, Fire Camp!</h2>
+<p>Huge congrats to our camp for taking 1st place in Pre-KvK and earning a massive kingdom-wide combat advantage for Tides of War!</p>
+<div class="bn">+3% Damage Bonus Unlocked</div>
+</section>
+<section class="cd">
+<div class="gr" id="menu">
+<button class="tile" type="button" data-p="map">KvK Map<small>4 Camps Overview</small></button>
+<button class="tile" type="button" data-p="news">KvK News<small>Under update</small></button>
+<button class="tile" type="button" data-p="pre">Pre-KvK Results<small>Under update</small></button>
+<button class="tile" type="button" data-p="tide">Tide Information<small>Under update</small></button>
+</div>
+</section>
+</div>
+<section class="cd hide" id="sub">
+<button class="bk" id="bk" type="button">← Back to KvK</button>
+<h2 id="st"></h2>
+<div id="sb" class="sub"></div>
 </section>
 <footer>Built for Kingdom #3173 • [T:MD] The Mighty Ducks</footer>
 </main>
 <script>
+const $=i=>document.getElementById(i);
 const C=[
-["fire","Fire Camp (Our Camp)","#f43f5e",["#1363","#2677","#3173","#3261","#3563","#3888"]],
-["water","Water Camp","#38bdf8",["#1334","#1419","#2683","#2775","#3254","#3424"]],
-["wind","Wind Camp","#facc15",["#1224","#1523","#1683","#2242","#2982"]],
-["earth","Earth Camp","#a78bfa",["#1029","#1839","#1892","#1895","#3616","#3806"]]
+["f","Fire Camp (Our Camp)","6 Kingdoms",["#1363","#2677","#3173","#3261","#3563","#3888"]],
+["wa","Water Camp","6 Kingdoms",["#1334","#1419","#2683","#2775","#3254","#3424"]],
+["wi","Wind Camp","5 Kingdoms",["#1224","#1523","#1683","#2242","#2982"]],
+["e","Earth Camp","6 Kingdoms",["#1029","#1839","#1892","#1895","#3616","#3806"]]
 ];
-document.getElementById("camps").innerHTML=C.map(([cls,title,_,kds])=>
-'<div class="camp '+cls+'"><h2>'+title+' <span>'+kds.length+' Kingdoms</span></h2><div class="kds">'+
-kds.map(k=>'<span class="kd'+(k==="#3173"?" me":"")+'">'+k+'</span>').join("")+
-'</div></div>').join("");
-
-function rr(ctx,x,y,w,h,r){
-ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);
-ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
-}
-document.getElementById("dlBtn").onclick=()=>{
-const cv=document.createElement("canvas");cv.width=1080;cv.height=1350;
-const x=cv.getContext("2d");
-const bg=x.createLinearGradient(0,0,1080,1350);
-bg.addColorStop(0,"#050a14");bg.addColorStop(0.55,"#0b162c");bg.addColorStop(1,"#070d19");
-x.fillStyle=bg;x.fillRect(0,0,1080,1350);
-x.textAlign="center";x.fillStyle="#f5d88c";x.font="700 24px system-ui,sans-serif";
-x.fillText("[T:MD] THE MIGHTY DUCKS • KINGDOM #3173",540,86);
-x.fillStyle="#d9b15f";x.font="700 54px Georgia,serif";
-x.fillText("TIDES OF WAR — KvK CAMPS",540,152);
-x.fillStyle="#93a3bf";x.font="600 24px system-ui,sans-serif";
-x.fillText("2026/12/25 – 2027/02/13",540,196);
-C.forEach(([_,title,col,kds],i)=>{
-const y=240+i*252;
-rr(x,64,y,952,226,24);x.fillStyle="rgba(13,24,46,0.92)";x.fill();
-x.lineWidth=3;x.strokeStyle=col;x.stroke();
-x.textAlign="left";x.fillStyle="#f5d88c";x.font="700 32px Georgia,serif";
-x.fillText(title,102,y+60);
-x.textAlign="right";x.fillStyle="#93a3bf";x.font="700 22px system-ui,sans-serif";
-x.fillText(kds.length+" Kingdoms",978,y+58);
-kds.forEach((k,j)=>{
-const px=102+(j%3)*296,py=y+92+Math.floor(j/3)*60,me=k==="#3173";
-rr(x,px,py,274,48,12);
-x.fillStyle=me?"#d9b15f":"rgba(255,255,255,0.08)";x.fill();
-x.lineWidth=2;x.strokeStyle=me?"#f5d88c":"rgba(255,255,255,0.16)";x.stroke();
-x.textAlign="center";x.fillStyle=me?"#09101d":"#eef2f9";
-x.font="800 26px system-ui,sans-serif";x.fillText(k,px+137,py+33);
-});
-});
-x.textAlign="center";x.fillStyle="#93a3bf";x.font="600 22px system-ui,sans-serif";
-x.fillText("Built for Kingdom #3173 • [T:MD] The Mighty Ducks",540,1296);
-const a=document.createElement("a");a.download="kd3173-kvk-camps.png";a.href=cv.toDataURL("image/png");a.click();
+const MAP=C.map(([c,t,n,ks])=>`<div class="cmp ${c}"><div class="ch">${t}<span>${n}</span></div><div class="ks">${ks.map(k=>`<span class="k${k==="#3173"?" me":""}">${k}</span>`).join("")}</div></div>`).join("");
+const P={
+map:["KvK Map",MAP],
+news:["KvK News","Under update — check back soon."],
+pre:["Pre-KvK Results","Under update — check back soon."],
+tide:["Tide Information","Under update — check back soon."]
 };
+$("menu").onclick=e=>{
+const b=e.target.closest("button");if(!b)return;
+const d=P[b.dataset.p];
+$("st").textContent=d[0];$("sb").innerHTML=d[1];
+$("main").classList.add("hide");$("sub").classList.remove("hide");
+};
+$("bk").onclick=()=>{$("sub").classList.add("hide");$("main").classList.remove("hide");};
 </script>
 </body>
 </html>
