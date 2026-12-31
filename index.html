@@ -12,12 +12,18 @@
 :root{--gold:#d9b15f;--gold2:#f5d88c;--txt:#eef2f9;--mut:#93a3bf;--card:rgba(13,24,46,.84)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{min-height:100vh;font-family:system-ui,-apple-system,sans-serif;color:var(--txt);background:radial-gradient(circle at 20% 0%,rgba(217,177,95,.18),transparent 42%),linear-gradient(160deg,#050a14,#0b162c 55%,#070d19);padding:10px 12px 14px;display:flex;justify-content:center}
+body.nye{background:radial-gradient(circle at 18% 8%,rgba(250,204,21,.28),transparent 36%),radial-gradient(circle at 82% 14%,rgba(244,114,182,.22),transparent 34%),radial-gradient(circle at 50% 90%,rgba(56,189,248,.16),transparent 42%),linear-gradient(160deg,#070914,#131b35 55%,#090d1c)}
 .w{width:100%;max-width:740px}
 nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px}
 nav a{padding:6px 12px;border-radius:99px;border:1px solid rgba(217,177,95,.42);background:var(--card);color:var(--gold2);text-decoration:none;font-size:12px;font-weight:700}
 nav a.act,nav a:hover{background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d}
 header,.card{background:var(--card);border:1px solid rgba(217,177,95,.42);border-radius:14px;padding:12px 14px;margin-bottom:9px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 header{text-align:center}
+.nyecard{display:none;text-align:center;background:linear-gradient(135deg,rgba(250,204,21,.2),rgba(13,24,46,.92) 55%,rgba(244,114,182,.18));border:1px solid #fde047;box-shadow:0 0 22px rgba(250,204,21,.28);animation:glow 2.4s ease-in-out infinite}
+body.nye .nyecard{display:block}
+@keyframes glow{0%,100%{box-shadow:0 0 14px rgba(250,204,21,.24)}50%{box-shadow:0 0 26px rgba(253,224,71,.52)}}
+.nyebadge{display:inline-block;padding:2px 10px;border-radius:99px;background:rgba(250,204,21,.18);border:1px solid #fde047;color:#fef08a;font-size:10px;font-weight:800;letter-spacing:.1em;margin-bottom:5px}
+.nyetxt{font-family:Georgia,serif;font-size:clamp(15px,3.8vw,19px);font-weight:700;color:#fef9c3;line-height:1.35}
 .crest{display:inline-block;padding:3px 10px;border-radius:99px;border:1px solid var(--gold);color:var(--gold2);font-size:11px;font-weight:700;margin-bottom:4px;background:rgba(217,177,95,.12)}
 h1{font-family:Georgia,serif;font-size:clamp(22px,4.5vw,30px);color:var(--gold2);margin-bottom:6px}
 .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
@@ -49,6 +55,10 @@ footer{text-align:center;font-size:11px;color:var(--mut);margin-top:4px}
 <a href="aoo.html">AoO</a>
 <a href="calendar.html">Calendar</a>
 </nav>
+<section class="card nyecard" id="nyeBox">
+<div class="nyebadge">✨ 2026 → 2027 ✨</div>
+<p class="nyetxt">🥂 Happy New Year from the leadership of Kingdom #3173! 🎆</p>
+</section>
 <header>
 <div class="crest">[T:MD] The Mighty Ducks</div>
 <h1>KINGDOM #3173</h1>
@@ -77,6 +87,7 @@ footer{text-align:center;font-size:11px;color:var(--mut);margin-top:4px}
 </main>
 <script>
 document.getElementById("dcBtn").href = ["https", "://", "dis", "cord", ".", "gg", "/", "UGpjT2X2b"].join("");
+const NYE_END = Date.parse("2027-01-01T11:00:00Z");
 const RUINS = ["2026-12-29T12","2026-12-31T04","2027-01-01T20","2027-01-03T12","2027-01-05T04","2027-01-06T20","2027-01-08T12","2027-01-10T04","2027-01-11T20","2027-01-13T12","2027-01-15T04","2027-01-16T20","2027-01-18T12","2027-01-20T04","2027-01-21T20","2027-01-23T12","2027-01-25T04","2027-01-26T20","2027-01-28T12","2027-01-30T04","2027-01-31T20","2027-02-02T12","2027-02-04T04","2027-02-05T20","2027-02-07T12","2027-02-09T04","2027-02-10T20","2027-02-12T12"];
 const ALTARS = ["2027-01-13T12","2027-01-17T02","2027-01-20T16","2027-01-24T06","2027-01-27T20","2027-01-31T10","2027-02-04T00","2027-02-07T14","2027-02-11T04"];
 const PASS4 = "2027-01-02T13";
@@ -85,6 +96,7 @@ const ms = s => Date.parse(s + ":00:00Z");
 const fmt = s => s.slice(5, 10).replace("-", "/") + " • " + s.slice(11, 13) + ":00 UTC";
 function tick() {
   const now = Date.now();
+  document.body.classList.toggle("nye", now < NYE_END);
   const nextR = RUINS.find(s => ms(s) > now);
   const nextA = ALTARS.find(s => ms(s) > now);
   const rows = [];
