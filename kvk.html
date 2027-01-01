@@ -29,13 +29,14 @@ h2{font:700 17px Georgia,serif;color:#f5d88c;margin-bottom:6px}
 .tile:hover{background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d}
 .tile:hover small{color:#09101d}
 .bk{margin-bottom:10px;display:inline-block}
-.cmp{padding:12px;border-radius:12px;background:#050a14b3;border:1px solid #d9b15f55;margin-top:9px}
+.cmp{padding:12px;border-radius:12px;background:#050a14b3;border:1px solid #d9b15f55;margin-top:9px;color:#eef2f9}
 .cmp.f{border-color:#f43f5e88}.cmp.wa{border-color:#38bdf888}.cmp.wi{border-color:#facc1588}.cmp.e{border-color:#94a3b888}
-.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font:700 14px Georgia,serif;color:#f5d88c}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font:700 14px Georgia,serif;color:#f5d88c}
 .ch span{font:600 11px system-ui;color:#93a3bf}
 .ks{display:flex;flex-wrap:wrap;gap:6px}
 .k{padding:4px 10px;border-radius:8px;background:#ffffff12;font:700 12px system-ui}
 .k.me{background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d}
+.rec{margin-top:7px;padding:7px 9px;border-radius:8px;background:#d9b15f18;border-left:3px solid #f5d88c;color:#fef3c7;font-size:12px}
 .hide{display:none}
 footer{text-align:center;font-size:11px;color:#93a3bf;margin-top:4px}
 </style>
@@ -60,7 +61,7 @@ footer{text-align:center;font-size:11px;color:#93a3bf;margin-top:4px}
 <button class="tile" type="button" data-p="map">KvK Map<small>4 Camps Overview</small></button>
 <button class="tile" type="button" data-p="news">KvK News<small>Under update</small></button>
 <button class="tile" type="button" data-p="pre">Pre-KvK Results<small>Under update</small></button>
-<button class="tile" type="button" data-p="tide">Tide Information<small>Under update</small></button>
+<button class="tile" type="button" data-p="tide">Tide Information<small>Personal Directives</small></button>
 </div>
 </section>
 </div>
@@ -80,11 +81,18 @@ const C=[
 ["e","Earth Camp","6 Kingdoms",["#1029","#1839","#1892","#1895","#3616","#3806"]]
 ];
 const MAP=C.map(([c,t,n,ks])=>`<div class="cmp ${c}"><div class="ch">${t}<span>${n}</span></div><div class="ks">${ks.map(k=>`<span class="k${k==="#3173"?" me":""}">${k}</span>`).join("")}</div></div>`).join("");
+const D=[
+["f","Outriders","Offense","While in combat, your field troops outside of your coalition's territory gain 8% Attack.","Best for aggressive open-field players pushing past Pass 4 into enemy or neutral territory."],
+["wa","Defend the Land","Defense","While in combat, your field troops within your coalition's territory take 10% less counterattack damage.","Best for open-field fighters holding our coalition flags, passes, and defensive lines."],
+["wi","Pulling Through","Hospital","5% of your field troops' severely wounded units will instead only be slightly wounded. Does not affect the number of dead units.","Best for active open-field players (especially F2P / low spenders) who want lower hospital bills and healing speedup costs."],
+["e","Triumphant Return","Deaths","Increases the resurrection rate of all your units sent to the Hall of Heroes during the current Tide by 5%.","Best for rally and garrison fillers taking heavy dead troops in Pass 4, flag, and structure fights."]
+];
+const TIDE='<p class="sub">Personal Directives available starting 2027/01/02 (Tide of Unity PvP):</p>'+D.map(([c,t,b,d,r])=>`<div class="cmp ${c}"><div class="ch">${t}<span>${b}</span></div><p>${d}</p><div class="rec">${r}</div></div>`).join("");
 const P={
 map:["KvK Map",MAP],
 news:["KvK News","Under update — check back soon."],
 pre:["Pre-KvK Results","Under update — check back soon."],
-tide:["Tide Information","Under update — check back soon."]
+tide:["Tide Information",TIDE]
 };
 $("menu").onclick=e=>{
 const b=e.target.closest("button");if(!b)return;
