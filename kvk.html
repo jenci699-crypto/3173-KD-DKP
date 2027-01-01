@@ -37,6 +37,12 @@ h2{font:700 17px Georgia,serif;color:#f5d88c;margin-bottom:6px}
 .k{padding:4px 10px;border-radius:8px;background:#ffffff12;font:700 12px system-ui}
 .k.me{background:linear-gradient(135deg,#d9b15f,#b58932);color:#09101d}
 .rec{margin-top:7px;padding:7px 9px;border-radius:8px;background:#d9b15f18;border-left:3px solid #f5d88c;color:#fef3c7;font-size:12px}
+.rw{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;background:#050a14b3;border:1px solid #d9b15f38;margin-top:6px;color:#eef2f9}
+.pl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:600}
+.rk{color:#93a3bf;font-size:11px;font-weight:700}
+.tr{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:99px;font:700 11px system-ui;border:1px solid var(--c);color:var(--c);background:#ffffff08;white-space:nowrap}
+.tr svg{width:16px;height:15px;flex-shrink:0}
+.leg{--c:#facc15}.epi{--c:#c084fc}.eli{--c:#38bdf8}.adv{--c:#34d399}
 .hide{display:none}
 footer{text-align:center;font-size:11px;color:#93a3bf;margin-top:4px}
 </style>
@@ -60,7 +66,7 @@ footer{text-align:center;font-size:11px;color:#93a3bf;margin-top:4px}
 <div class="gr" id="menu">
 <button class="tile" type="button" data-p="map">KvK Map<small>4 Camps Overview</small></button>
 <button class="tile" type="button" data-p="news">KvK News<small>Under update</small></button>
-<button class="tile" type="button" data-p="pre">Pre-KvK Results<small>Under update</small></button>
+<button class="tile" type="button" data-p="pre">Pre-KvK Results<small>18 Players</small></button>
 <button class="tile" type="button" data-p="tide">Tide Information<small>Personal Directives</small></button>
 </div>
 </section>
@@ -81,6 +87,28 @@ const C=[
 ["e","Earth Camp","6 Kingdoms",["#1029","#1839","#1892","#1895","#3616","#3806"]]
 ];
 const MAP=C.map(([c,t,n,ks])=>`<div class="cmp ${c}"><div class="ch">${t}<span>${n}</span></div><div class="ks">${ks.map(k=>`<span class="k${k==="#3173"?" me":""}">${k}</span>`).join("")}</div></div>`).join("");
+const CH='<svg viewBox="0 0 24 22"><path d="M3 9a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v1H3V9Z" fill="currentColor" opacity=".88"/><rect x="2" y="11" width="20" height="9" rx="2" fill="currentColor"/><rect x="6" y="4" width="2" height="16" fill="#070d19" opacity=".45"/><rect x="16" y="4" width="2" height="16" fill="#070d19" opacity=".45"/><rect x="10" y="9" width="4" height="5" rx="1" fill="#fef9c3"/></svg>';
+const R=[
+["3173 | Jencihun",79,"leg","Legendary"],
+["Sarkcsillag",92,"epi","Epic"],
+["MDTinyJ",97,"epi","Epic"],
+["Grumbling Bear",103,"eli","Elite"],
+["Stripper",155,"eli","Elite"],
+["3173 MDbuda696",164,"eli","Elite"],
+["Bioclear",230,"eli","Elite"],
+["Hunter",233,"eli","Elite"],
+["Gabriella HUN",276,"adv","Advanced"],
+["Farena",293,"adv","Advanced"],
+["HappyCat",356,"adv","Advanced"],
+["Kecsuhun",367,"adv","Advanced"],
+["Kitti",431,"adv","Advanced"],
+["JuveHun",448,"adv","Advanced"],
+["Korompaim hun",457,"adv","Advanced"],
+["jakusan",506,"adv","Advanced"],
+["Imó",552,"adv","Advanced"],
+["guilleX",605,"adv","Advanced"]
+];
+const PRE=R.map(([n,r,c,t],i)=>`<div class="rw"><div class="pl"><span>${i+1}. ${n}</span><span class="rk">Rank #${r}</span></div><span class="tr ${c}">${CH}${t}</span></div>`).join("");
 const D=[
 ["f","Outriders","Offense","While in combat, your field troops outside of your coalition's territory gain 8% Attack.","Best for aggressive open-field players pushing past Pass 4 into enemy or neutral territory."],
 ["wa","Defend the Land","Defense","While in combat, your field troops within your coalition's territory take 10% less counterattack damage.","Best for open-field fighters holding our coalition flags, passes, and defensive lines."],
@@ -91,7 +119,7 @@ const TIDE='<p class="sub">Personal Directives available starting 2027/01/02 (Ti
 const P={
 map:["KvK Map",MAP],
 news:["KvK News","Under update — check back soon."],
-pre:["Pre-KvK Results","Under update — check back soon."],
+pre:["Pre-KvK Results",PRE],
 tide:["Tide Information",TIDE]
 };
 $("menu").onclick=e=>{
