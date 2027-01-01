@@ -14,10 +14,10 @@ window.KVK_DATA = {
     ["jakusan", 506, "adv"], ["Imó", 552, "adv"], ["guilleX", 605, "adv"]
   ],
   tide: [
-    ["f", "Outriders", "Offense", "Field troops outside coalition territory gain 8% Attack.", "Best for aggressive open-field players pushing past Pass 4."],
-    ["wa", "Defend the Land", "Defense", "Field troops inside coalition territory take 10% less counterattack damage.", "Best for open-field fighters holding flags, passes, and defensive lines."],
-    ["wi", "Pulling Through", "Hospital", "5% of severely wounded field troops become slightly wounded (no effect on deaths).", "Best for active open-field players (especially F2P) saving healing costs."],
-    ["e", "Triumphant Return", "Deaths", "Increases Hall of Heroes resurrection rate during the Tide by 5%.", "Best for rally and garrison fillers taking heavy dead troops."]
+    ["f", "Outriders", "Offense", "While in combat, your field troops outside of your coalition's territory gain 8% Attack.", "Best for aggressive open-field players pushing past Pass 4 into enemy or neutral territory."],
+    ["wa", "Defend the Land", "Defense", "While in combat, your field troops within your coalition's territory take 10% less counterattack damage.", "Best for open-field fighters holding our coalition flags, passes, and defensive lines."],
+    ["wi", "Pulling Through", "Hospital", "5% of your field troops' severely wounded units will instead only be slightly wounded. Does not affect the number of dead units.", "Best for active open-field players (especially F2P / low spenders) who want lower hospital bills and healing speedup costs."],
+    ["e", "Triumphant Return", "Deaths", "Increases the resurrection rate of all your units sent to the Hall of Heroes during the current Tide by 5%.", "Best for rally and garrison fillers taking heavy dead troops in Pass 4, flag, and structure fights."]
   ],
   art: {
     en: [
